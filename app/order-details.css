@@ -1,0 +1,1834 @@
+@import url("https://fonts.googleapis.com/css2?family=Fredoka:wght@600&display=swap");
+
+/* FOODNATI — ORDER DETAILS */
+
+#foodnatiOrderDetailsPage {
+  position: fixed;
+  inset: 0;
+  z-index: 2147483001;
+
+  display: none;
+  flex-direction: column;
+
+  background: #ffffff;
+  color: #17243b;
+
+  font-family: Poppins, Arial, sans-serif;
+  overflow: hidden;
+}
+
+#foodnatiOrderDetailsPage.is-open {
+  display: flex;
+}
+
+#foodnatiOrderDetailsPage * {
+  box-sizing: border-box;
+}
+
+/* TOP SAFE AREA */
+
+#foodnatiOrderDetailsPage .fod-topspace {
+  height: calc(44px + env(safe-area-inset-top, 0px));
+  flex-shrink: 0;
+  background: #ffffff;
+}
+
+/* FIXED TOP NAV */
+
+#foodnatiOrderDetailsPage .fod-header {
+  position: relative;
+  z-index: 10;
+
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+
+  padding: 12px 18px 18px;
+
+  background: #ffffff;
+  border-bottom: 1px solid #f0f0f2;
+
+  flex-shrink: 0;
+}
+
+/* BACK BUTTON */
+
+#foodnatiOrderDetailsPage .fod-back {
+  width: 36px;
+  height: 38px;
+
+  display: grid;
+  place-items: center;
+
+  padding: 0;
+  border: none;
+  background: transparent;
+
+  color: #17243b;
+  font-size: 20px;
+
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+#foodnatiOrderDetailsPage .fod-back i {
+  font-size: 20px;
+}
+
+/* TITLE */
+
+#foodnatiOrderDetailsPage .fod-title {
+  margin: 0;
+
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.4;
+
+  color: #17243b;
+  white-space: nowrap;
+}
+
+/* HELP BUTTON */
+
+#foodnatiOrderDetailsPage .fod-help {
+  margin-left: auto;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+
+  height: 39px;
+  padding: 0 10px;
+
+  background: #ffffff;
+  border: 1.5px solid #e9e9e9;
+  border-radius: 13px;
+
+  color: #30343a;
+  font-family: Poppins, Arial, sans-serif;
+  font-size: 15px;
+  font-weight: 600;
+
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+#foodnatiOrderDetailsPage .fod-help-icon {
+  width: 23px;
+  height: 23px;
+  flex-shrink: 0;
+}
+
+/* CONTENT AREA */
+
+#foodnatiOrderDetailsPage .fod-content {
+  flex: 1;
+  min-height: 0;
+
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+
+  padding: 12px;
+  background: #ffffff;
+}
+
+/* FIRST ROUNDED CONTAINER */
+
+#foodnatiOrderDetailsPage .fod-outer-container {
+  width: 100%;
+  min-height: 350px;
+
+  padding: 12px;
+
+  background: #f3f4f6;
+  border-radius: 24px;
+}
+
+/* SECOND ROUNDED CONTAINER — MAP */
+
+#foodnatiOrderDetailsPage .fod-map-container {
+  position: relative;
+
+  width: 100%;
+  height: 240px;
+
+  background: #e8edf0;
+  border-radius: 18px;
+
+  overflow: hidden;
+}
+
+/* ACTUAL MAP IFRAME */
+
+#foodnatiOrderDetailsPage .fod-map-frame {
+  display: block;
+
+  width: 100%;
+  height: 100%;
+
+  border: none;
+  border-radius: 18px;
+
+  background: #e8edf0;
+}
+
+/* MOBILE RESPONSIVE */
+
+@media (max-width: 380px) {
+  #foodnatiOrderDetailsPage .fod-header {
+    gap: 7px;
+    padding-left: 12px;
+    padding-right: 12px;
+  }
+
+  #foodnatiOrderDetailsPage .fod-title {
+    font-size: 16px;
+  }
+
+  #foodnatiOrderDetailsPage .fod-help {
+    padding: 0 8px;
+  }
+
+  #foodnatiOrderDetailsPage .fod-content {
+    padding: 10px;
+  }
+
+  #foodnatiOrderDetailsPage .fod-outer-container {
+    padding: 10px;
+    border-radius: 20px;
+  }
+
+  #foodnatiOrderDetailsPage .fod-map-container,
+  #foodnatiOrderDetailsPage .fod-map-frame {
+    height: 210px;
+    border-radius: 16px;
+  }
+}
+/* HIDE ZOOM BUTTONS */
+#foodnatiOrderDetailsPage .leaflet-control-zoom {
+  display: none !important;
+}
+
+/* COMPACT MAP CREDIT */
+#foodnatiOrderDetailsPage .leaflet-control-attribution {
+  font-size: 9px !important;
+  padding: 2px 4px !important;
+  background: rgba(255,255,255,0.85) !important;
+}
+
+/* ORDER STATUS BELOW MAP */
+
+/* FOODNATI — ORDER STATUS BELOW MAP */
+
+#foodnatiOrderDetailsPage .fod-order-status {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  min-width: 0;
+  margin-top: 14px;
+  padding: 4px 0;
+}
+
+/* SMALL CIRCULAR IMAGE */
+
+#foodnatiOrderDetailsPage .fod-status-circle {
+  position: relative;
+
+  width: 36px;
+  height: 36px;
+  min-width: 36px;
+  min-height: 36px;
+
+  border-radius: 50%;
+  background: #ffffff;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  overflow: visible;
+  flex-shrink: 0;
+}
+
+/* IMAGE */
+
+#foodnatiOrderDetailsPage .fod-status-image {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  border-radius: 50%;
+  transform: translateY(3px);
+}
+
+/* GREEN TICK ON CIRCLE EDGE */
+
+#foodnatiOrderDetailsPage .fod-status-circle::after {
+  content: "✓";
+
+  position: absolute;
+  right: -3px;
+  bottom: -3px;
+
+  width: 13px;
+  height: 13px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background: #22c55e;
+  color: #ffffff;
+
+  border: 2px solid #ffffff;
+  border-radius: 50%;
+
+  font-size: 9px;
+  font-weight: 700;
+  line-height: 1;
+
+  box-sizing: content-box;
+  z-index: 2;
+}
+
+/* TEXT CONTAINER */
+
+#foodnatiOrderDetailsPage .fod-status-info {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+
+  flex: 1;
+  min-width: 0;
+  width: 100%;
+  gap: 3px;
+}
+
+/* FIRST LINE — ORDER PLACED */
+
+#foodnatiOrderDetailsPage .fod-status-title {
+  display: block;
+  width: 100%;
+
+  font-family: Poppins, Arial, sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.4;
+
+  color: #17243b;
+
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* SECOND LINE — WAITING STATUS */
+
+#foodnatiOrderDetailsPage .fod-status-subtitle {
+  display: block;
+  width: 100%;
+  min-width: 0;
+
+  font-family: Poppins, Arial, sans-serif;
+  font-size: clamp(8px, 2.5vw, 11px);
+  font-weight: 400;
+  line-height: 1.4;
+
+  color: #777777;
+
+  margin: 0;
+  padding: 0;
+
+  white-space: nowrap !important;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  word-break: normal;
+}
+
+/* SMALL MOBILE */
+
+@media (max-width: 380px) {
+  #foodnatiOrderDetailsPage .fod-order-status {
+    gap: 7px;
+  }
+
+  #foodnatiOrderDetailsPage .fod-status-circle {
+    width: 32px;
+    height: 32px;
+    min-width: 32px;
+    min-height: 32px;
+  }
+
+  #foodnatiOrderDetailsPage .fod-status-title {
+    font-size: 13px;
+  }
+
+  #foodnatiOrderDetailsPage .fod-status-subtitle {
+    font-size: clamp(8px, 2.4vw, 10px);
+  }
+
+  #foodnatiOrderDetailsPage .fod-status-circle::after {
+    width: 11px;
+    height: 11px;
+    font-size: 8px;
+  }
+}
+
+/* EXTRA SMALL MOBILE */
+
+@media (max-width: 320px) {
+  #foodnatiOrderDetailsPage .fod-order-status {
+    gap: 6px;
+  }
+
+  #foodnatiOrderDetailsPage .fod-status-circle {
+    width: 30px;
+    height: 30px;
+    min-width: 30px;
+    min-height: 30px;
+  }
+
+  #foodnatiOrderDetailsPage .fod-status-title {
+    font-size: 12px;
+  }
+
+  #foodnatiOrderDetailsPage .fod-status-subtitle {
+    font-size: 8px;
+  }
+}
+/* DASHED LINE BELOW ORDER STATUS */
+
+#foodnatiOrderDetailsPage .fod-order-status {
+  position: relative;
+  padding-bottom: 18px;
+  margin-bottom: 14px;
+}
+
+#foodnatiOrderDetailsPage .fod-order-status::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+
+  border-bottom: 1.5px dashed #d5d5d5;
+}
+
+/* DELIVERY PARTNER ROW */
+
+#foodnatiOrderDetailsPage .fod-partner-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  min-width: 0;
+  padding: 4px 0;
+  margin-top: 4px;
+}
+
+/* PARTNER CIRCLE */
+
+#foodnatiOrderDetailsPage .fod-partner-circle {
+  width: 36px;
+  height: 36px;
+  min-width: 36px;
+  min-height: 36px;
+
+  border-radius: 50%;
+  background: #ffffff;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+/* PARTNER IMAGE */
+
+#foodnatiOrderDetailsPage .fod-partner-image {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+/* PARTNER TEXT */
+
+#foodnatiOrderDetailsPage .fod-partner-info {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  flex: 1;
+  min-width: 0;
+  gap: 3px;
+}
+
+#foodnatiOrderDetailsPage .fod-partner-name {
+  font-family: Poppins, Arial, sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  color: #17243b;
+
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+#foodnatiOrderDetailsPage .fod-partner-subtitle {
+  font-family: Poppins, Arial, sans-serif;
+  font-size: 11px;
+  font-weight: 400;
+  color: #777777;
+
+  white-space: nowrap;
+}
+
+/* CALL BUTTON */
+
+#foodnatiOrderDetailsPage .fod-partner-call {
+  width: 36px;
+  height: 36px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border: 1px solid #e5e7eb;
+  border-radius: 50%;
+  background: #ffffff;
+
+  color: #17243b;
+  font-size: 15px;
+
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+/* SMALL MOBILE */
+
+@media (max-width: 380px) {
+  #foodnatiOrderDetailsPage .fod-partner-circle {
+    width: 32px;
+    height: 32px;
+    min-width: 32px;
+    min-height: 32px;
+  }
+
+  #foodnatiOrderDetailsPage .fod-partner-name {
+    font-size: 13px;
+  }
+
+  #foodnatiOrderDetailsPage .fod-partner-subtitle {
+    font-size: 10px;
+  }
+
+  #foodnatiOrderDetailsPage .fod-partner-call {
+    width: 32px;
+    height: 32px;
+    font-size: 13px;
+  }
+}
+/* DASHED LINE BELOW DELIVERY PARTNER */
+
+#foodnatiOrderDetailsPage .fod-partner-row {
+  position: relative;
+  padding-bottom: 18px;
+  margin-bottom: 14px;
+}
+
+#foodnatiOrderDetailsPage .fod-partner-row::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+
+  border-bottom: 1.5px dashed #d5d5d5;
+}
+
+/* FOODNATI — ITEMS & DELIVERY ADDRESS */
+
+#foodnatiOrderDetailsPage .fod-items-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+
+  width: 100%;
+  min-width: 0;
+
+  margin-top: 4px;
+  padding: 4px 0;
+}
+
+/* CIRCULAR IMAGE */
+
+#foodnatiOrderDetailsPage .fod-items-circle {
+  width: 36px;
+  height: 36px;
+  min-width: 36px;
+  min-height: 36px;
+
+  border-radius: 50%;
+  background: #ffffff;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+/* LIST IMAGE */
+
+#foodnatiOrderDetailsPage .fod-items-image {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+/* TEXT CONTAINER */
+
+#foodnatiOrderDetailsPage .fod-items-info {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+
+  flex: 1;
+  min-width: 0;
+  gap: 3px;
+}
+
+/* ITEMS COUNT */
+
+#foodnatiOrderDetailsPage .fod-items-title {
+  font-family: Poppins, Arial, sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  color: #17243b;
+
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* DELIVERY ADDRESS */
+
+#foodnatiOrderDetailsPage .fod-items-subtitle {
+  font-family: Poppins, Arial, sans-serif;
+  font-size: clamp(8px, 2.5vw, 11px);
+  font-weight: 400;
+  line-height: 1.4;
+
+  color: #777777;
+
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* SMALL MOBILE */
+
+@media (max-width: 380px) {
+  #foodnatiOrderDetailsPage .fod-items-circle {
+    width: 32px;
+    height: 32px;
+    min-width: 32px;
+    min-height: 32px;
+  }
+
+  #foodnatiOrderDetailsPage .fod-items-title {
+    font-size: 13px;
+  }
+
+  #foodnatiOrderDetailsPage .fod-items-subtitle {
+    font-size: clamp(8px, 2.4vw, 10px);
+  }
+}
+
+/* EXTRA SMALL MOBILE */
+
+@media (max-width: 320px) {
+  #foodnatiOrderDetailsPage .fod-items-circle {
+    width: 30px;
+    height: 30px;
+    min-width: 30px;
+    min-height: 30px;
+  }
+
+  #foodnatiOrderDetailsPage .fod-items-title {
+    font-size: 12px;
+  }
+
+  #foodnatiOrderDetailsPage .fod-items-subtitle {
+    font-size: 8px;
+  }
+}
+/* SMALL IMAGE — PUSH DOWN */
+
+#foodnatiOrderDetailsPage .fod-items-image {
+  width: 85%;
+  height: 85%;
+  object-fit: contain;
+  transform: translateY(6px);
+}
+/* FOODNATI — BACKGROUND FIX */
+
+/* MAIN PAGE */
+#foodnatiOrderDetailsPage {
+  background: #f3f4f6;
+}
+
+/* TOP SAFE AREA — WHITE */
+#foodnatiOrderDetailsPage .fod-topspace {
+  background: #ffffff;
+}
+
+/* NAVBAR — WHITE */
+#foodnatiOrderDetailsPage .fod-header {
+  background: #ffffff;
+}
+
+/* BACKGROUND BEHIND CONTAINER — GREY */
+#foodnatiOrderDetailsPage .fod-content {
+  background: #f3f4f6;
+}
+
+/* MAIN ROUNDED CONTAINER — WHITE */
+#foodnatiOrderDetailsPage .fod-outer-container {
+  background: #ffffff;
+}
+/* RESTORE CIRCLE BORDERS */
+
+#foodnatiOrderDetailsPage .fod-status-circle,
+#foodnatiOrderDetailsPage .fod-partner-circle,
+#foodnatiOrderDetailsPage .fod-items-circle {
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 50%;
+}
+
+/* KEEP GREEN TICK VISIBLE */
+
+#foodnatiOrderDetailsPage .fod-status-circle {
+  overflow: visible;
+}
+/* BAG IMAGE — FIT INSIDE CIRCLE */
+
+#foodnatiOrderDetailsPage .fod-status-circle {
+  position: relative;
+  overflow: visible;
+}
+
+#foodnatiOrderDetailsPage .fod-status-image {
+  display: block;
+
+  width: 86%;
+  height: 86%;
+
+  object-fit: contain;
+  object-position: center;
+
+  border-radius: 0;
+  transform: translateY(2px);
+
+  flex-shrink: 0;
+}
+
+/* =========================================
+   FOODNATI — UPI PAYMENT BOX
+========================================= */
+
+/* GREEN BOX */
+
+#foodnatiOrderDetailsPage .fod-upi-box {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+
+  width: 100%;
+  min-width: 0;
+  margin-top: 12px;
+  padding: 5px 8px;
+
+  background: #e8f7e9;
+  border: 1px solid #cdebd1;
+  border-radius: 15px;
+  box-sizing: border-box;
+}
+
+/* TEXT GROUP — SINGLE LINE */
+
+#foodnatiOrderDetailsPage .fod-upi-text {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+
+  min-width: 0;
+  white-space: nowrap;
+}
+
+/* TO PAY — DARK GREEN */
+
+#foodnatiOrderDetailsPage .fod-upi-title {
+  font-family: Arial, sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.4;
+
+  color: #14532d;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+/* VERTICAL SEPARATOR LINE */
+
+#foodnatiOrderDetailsPage .fod-upi-divider {
+  display: block;
+
+  width: 1.5px;
+  height: 19px;
+
+  background: #8a9b8e;
+  border-radius: 2px;
+
+  flex-shrink: 0;
+}
+
+/* ASK FOR QR CODE — BLACK */
+
+#foodnatiOrderDetailsPage .fod-upi-subtitle {
+  font-family: Arial, sans-serif;
+  font-size: 11px;
+  font-weight: 400;
+  line-height: 1.4;
+
+  color: #111111;
+  white-space: nowrap;
+  min-width: 0;
+}
+
+/* UPI IMAGE — RIGHT SIDE */
+
+#foodnatiOrderDetailsPage .fod-upi-image {
+  display: block;
+
+  width: 40px;
+  height: 40px;
+
+  object-fit: contain;
+  object-position: center;
+
+  flex-shrink: 0;
+  border: none;
+  background: transparent;
+}
+
+/* SMALL MOBILE */
+
+@media (max-width: 380px) {
+
+  #foodnatiOrderDetailsPage .fod-upi-box {
+    gap: 4px;
+    padding: 13px 5px;
+  }
+
+  #foodnatiOrderDetailsPage .fod-upi-text {
+    gap: 5px;
+  }
+
+  #foodnatiOrderDetailsPage .fod-upi-title {
+    font-size: 11px;
+  }
+
+  #foodnatiOrderDetailsPage .fod-upi-divider {
+    height: 16px;
+    width: 1px;
+  }
+
+  #foodnatiOrderDetailsPage .fod-upi-subtitle {
+    font-size: 9px;
+  }
+
+  #foodnatiOrderDetailsPage .fod-upi-image {
+    width: 36px;
+    height: 36px;
+  }
+}
+
+/* EXTRA SMALL MOBILE */
+
+@media (max-width: 320px) {
+
+  #foodnatiOrderDetailsPage .fod-upi-box {
+    gap: 3px;
+    padding: 13px 4px;
+  }
+
+  #foodnatiOrderDetailsPage .fod-upi-text {
+    gap: 3px;
+  }
+
+  #foodnatiOrderDetailsPage .fod-upi-title {
+    font-size: 10px;
+  }
+
+  #foodnatiOrderDetailsPage .fod-upi-divider {
+    height: 14px;
+  }
+
+  #foodnatiOrderDetailsPage .fod-upi-subtitle {
+    font-size: 8px;
+  }
+
+  #foodnatiOrderDetailsPage .fod-upi-image {
+    width: 32px;
+    height: 32px;
+  }
+}
+/* ITEMS TITLE WITH DOWN ARROW */
+
+#foodnatiOrderDetailsPage .fod-items-title {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+/* SMALL DOWN ARROW */
+
+#foodnatiOrderDetailsPage .fod-items-arrow {
+  font-size: 11px;
+  font-weight: 600;
+  color: #17243b;
+  flex-shrink: 0;
+}
+
+/* ==========================================
+   FOODNATI — ALWAYS VISIBLE MAIN BOTTOM SHEET
+   AUTO ADJUST HEIGHT + DRAG EXPAND/COLLAPSE
+========================================== */
+
+/* MAIN BOTTOM SHEET */
+
+#foodnatiOrderDetailsPage .fod-main-sheet {
+  position: absolute;
+
+  bottom: 0;
+  left: 0;
+  right: 0;
+
+  z-index: 20;
+
+  width: 100%;
+
+  /* AUTO HEIGHT FROM JAVASCRIPT */
+  height: var(--fod-sheet-height, 120px);
+
+  max-height: 90vh;
+  max-height: 90dvh;
+
+  display: flex;
+  flex-direction: column;
+
+  background: #ffffff;
+
+  border-radius: 24px 24px 0 0;
+
+  box-shadow: 0 -5px 25px rgba(0, 0, 0, 0.12);
+
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+
+  overflow: hidden;
+
+  box-sizing: border-box;
+
+  transition: height 0.3s ease;
+}
+
+/* EXPANDED STATE */
+
+#foodnatiOrderDetailsPage .fod-main-sheet.is-expanded {
+  height: 85vh;
+  height: 85dvh;
+}
+
+/* DRAG AREA */
+
+#foodnatiOrderDetailsPage .fod-main-sheet-drag {
+  width: 100%;
+
+  padding: 14px 0 12px;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  flex-shrink: 0;
+
+  touch-action: none;
+
+  cursor: grab;
+
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+/* DRAGGING CURSOR */
+
+#foodnatiOrderDetailsPage .fod-main-sheet-drag:active {
+  cursor: grabbing;
+}
+
+/* HANDLE */
+
+#foodnatiOrderDetailsPage .fod-main-sheet-handle {
+  width: 42px;
+  height: 5px;
+
+  background: #cbd0d6;
+
+  border-radius: 10px;
+
+  flex-shrink: 0;
+}
+
+/* SHEET CONTENT */
+
+#foodnatiOrderDetailsPage .fod-main-sheet-content {
+  flex: 1;
+
+  min-height: 0;
+
+  width: 100%;
+
+  padding: 10px 20px 24px;
+
+  overflow-y: auto;
+
+  -webkit-overflow-scrolling: touch;
+
+  box-sizing: border-box;
+}
+
+/* TITLE */
+
+#foodnatiOrderDetailsPage .fod-main-sheet-title {
+  margin: 0;
+
+  font-family: Poppins, Arial, sans-serif;
+
+  font-size: 17px;
+  font-weight: 600;
+
+  line-height: 1.4;
+
+  color: #17243b;
+}
+
+/* SMALL MOBILE SCREENS */
+
+@media (max-width: 380px) {
+
+  #foodnatiOrderDetailsPage .fod-main-sheet {
+    border-radius: 20px 20px 0 0;
+  }
+
+  #foodnatiOrderDetailsPage .fod-main-sheet-content {
+    padding: 10px 15px 20px;
+  }
+
+  #foodnatiOrderDetailsPage .fod-main-sheet-title {
+    font-size: 16px;
+  }
+
+}
+
+/* TABLET / DESKTOP */
+
+@media (min-width: 768px) {
+
+  #foodnatiOrderDetailsPage .fod-main-sheet {
+    border-radius: 24px 24px 0 0;
+  }
+
+  #foodnatiOrderDetailsPage .fod-main-sheet-content {
+    padding: 14px 24px 28px;
+  }
+
+}
+
+/* REDUCED MOTION */
+
+@media (prefers-reduced-motion: reduce) {
+
+  #foodnatiOrderDetailsPage .fod-main-sheet {
+    transition: none;
+  }
+
+}
+/* MINIMUM GAP — STATUS IMAGE */
+
+#foodnatiOrderDetailsPage .fod-main-sheet-drag {
+  padding: 3px 0 1px;
+}
+
+#foodnatiOrderDetailsPage .fod-main-sheet-content {
+  padding: 0 12px 8px;
+}
+
+#foodnatiOrderDetailsPage .fod-main-status-image {
+  display: block;
+  width: 100%;
+  height: 130px;
+  object-fit: contain;
+  margin: 0 auto;
+}
+/* BOTTOM SHEET STATUS IMAGE */
+
+#foodnatiOrderDetailsPage .fod-main-status-image {
+  display: block;
+  width: 100%;
+  height: 130px;
+  object-fit: contain;
+  margin: 3px auto 0;
+}
+/* BILL DETAILS SIDE HEADING */
+
+#foodnatiOrderDetailsPage .fod-bill-heading {
+  margin: 3px 0 0;
+  padding: 0;
+  text-align: left;
+
+  font-family: Poppins, Arial, sans-serif;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.4;
+  color: #17243b;
+}
+/* STATUS IMAGE */
+
+#foodnatiOrderDetailsPage .fod-main-status-image {
+  display: block;
+  width: 100%;
+  height: 130px;
+  object-fit: contain;
+  margin: 0 auto;
+}
+
+/* BILL DETAILS HEADING */
+
+#foodnatiOrderDetailsPage .fod-bill-heading {
+  margin: 3px 0 0;
+  padding: 0;
+  text-align: left;
+
+  font-family: Poppins, Arial, sans-serif;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.4;
+  color: #17243b;
+}
+
+/* BILL DETAILS CONTAINER */
+
+#foodnatiOrderDetailsPage .fod-bill-details {
+  width: 100%;
+  margin-top: 8px;
+  padding: 0;
+}
+
+/* BILL ROWS */
+
+#foodnatiOrderDetailsPage .fod-bill-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+
+  width: 100%;
+  padding: 11px 0;
+
+  font-family: Poppins, Arial, sans-serif;
+  font-size: 13px;
+  font-weight: 400;
+  color: #555555;
+}
+
+#foodnatiOrderDetailsPage .fod-bill-row span:first-child {
+  text-align: left;
+}
+
+#foodnatiOrderDetailsPage .fod-bill-row span:last-child {
+  margin-left: auto;
+  text-align: right;
+  white-space: nowrap;
+}
+
+/* FULL WIDTH DASHED DIVIDERS */
+
+#foodnatiOrderDetailsPage .fod-bill-divider {
+  width: 100%;
+  height: 0;
+  border-bottom: 1px dashed #d5d5d5;
+}
+
+/* FINAL TOTAL — GREEN & BOLD */
+
+#foodnatiOrderDetailsPage .fod-bill-final {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  width: 100%;
+  padding: 14px 0;
+
+  font-family: Poppins, Arial, sans-serif;
+  font-size: 15px;
+  font-weight: 700;
+  color: #16803c;
+}
+
+#foodnatiOrderDetailsPage .fod-bill-final span:first-child,
+#foodnatiOrderDetailsPage .fod-bill-final span:last-child {
+  font-weight: 700;
+  color: #16803c;
+}
+
+/* MOBILE RESPONSIVE */
+
+@media (max-width: 380px) {
+  #foodnatiOrderDetailsPage .fod-bill-row {
+    font-size: 12px;
+    padding: 10px 0;
+  }
+
+  #foodnatiOrderDetailsPage .fod-bill-final {
+    font-size: 14px;
+    padding: 13px 0;
+  }
+}
+
+/* =========================================
+   FOODNATI — ITEMS YOU ORDERED
+========================================= */
+
+/* MAIN SECTION */
+
+#foodnatiOrderDetailsPage .fod-ordered-section {
+  width: 100%;
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px dashed #d5d5d5;
+  box-sizing: border-box;
+}
+
+/* SIDE HEADING */
+
+#foodnatiOrderDetailsPage .fod-ordered-heading {
+  margin: 0 0 12px;
+  padding: 0;
+  text-align: left;
+
+  font-family: Poppins, Arial, sans-serif;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.4;
+  color: #17243b;
+}
+
+/* ITEM ROW */
+
+#foodnatiOrderDetailsPage .fod-ordered-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+
+  width: 100%;
+  padding: 10px 0;
+  box-sizing: border-box;
+}
+
+/* VEG / NON-VEG SQUARE BOX */
+
+#foodnatiOrderDetailsPage .fod-food-dot {
+  width: 15px;
+  height: 15px;
+  min-width: 15px;
+
+  border: 1.5px solid currentColor;
+  border-radius: 3px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  margin-top: 3px;
+  flex-shrink: 0;
+  background: #ffffff;
+  box-sizing: border-box;
+}
+
+/* INNER CIRCLE DOT */
+
+#foodnatiOrderDetailsPage .fod-food-dot::after {
+  content: "";
+
+  width: 7px;
+  height: 7px;
+
+  border-radius: 50%;
+  background: currentColor;
+}
+
+/* VEG GREEN */
+
+#foodnatiOrderDetailsPage .fod-food-dot.veg {
+  color: #16a34a;
+}
+
+/* NON-VEG RED */
+
+#foodnatiOrderDetailsPage .fod-food-dot.nonveg {
+  color: #dc2626;
+}
+
+/* ITEM INFORMATION */
+
+#foodnatiOrderDetailsPage .fod-ordered-info {
+  flex: 1;
+  min-width: 0;
+}
+
+/* ITEM NAME */
+
+#foodnatiOrderDetailsPage .fod-ordered-name {
+  font-family: Poppins, Arial, sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.5;
+  color: #17243b;
+
+  overflow-wrap: break-word;
+}
+
+/* QUANTITY */
+
+#foodnatiOrderDetailsPage .fod-ordered-qty {
+  margin-left: 4px;
+  font-size: 12px;
+  font-weight: 500;
+  color: #555555;
+}
+
+/* RESTAURANT NAME */
+
+#foodnatiOrderDetailsPage .fod-ordered-restaurant {
+  margin-top: 3px;
+
+  font-family: Poppins, Arial, sans-serif;
+  font-size: 11px;
+  font-weight: 400;
+  line-height: 1.5;
+  color: #888888;
+}
+
+/* PRICE — RIGHT SIDE */
+
+#foodnatiOrderDetailsPage .fod-ordered-price {
+  margin-left: auto;
+
+  font-family: Poppins, Arial, sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  color: #17243b;
+
+  text-align: right;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+/* MOBILE RESPONSIVE */
+
+@media (max-width: 380px) {
+
+  #foodnatiOrderDetailsPage .fod-ordered-item {
+    gap: 8px;
+    padding: 9px 0;
+  }
+
+  #foodnatiOrderDetailsPage .fod-ordered-heading {
+    font-size: 14px;
+  }
+
+  #foodnatiOrderDetailsPage .fod-ordered-name,
+  #foodnatiOrderDetailsPage .fod-ordered-price {
+    font-size: 12px;
+  }
+
+  #foodnatiOrderDetailsPage .fod-ordered-restaurant {
+    font-size: 10px;
+  }
+
+  #foodnatiOrderDetailsPage .fod-food-dot {
+    width: 14px;
+    height: 14px;
+    min-width: 14px;
+  }
+
+  #foodnatiOrderDetailsPage .fod-food-dot::after {
+    width: 6px;
+    height: 6px;
+  }
+}
+
+/* ======================================
+   FOODNATI — ORDERED TO ONLY
+====================================== */
+
+/* MAIN CONTAINER */
+
+#foodnatiOrderDetailsPage .fod-address-details {
+  width: 100%;
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px dashed #d5d5d5;
+  box-sizing: border-box;
+}
+
+/* CUSTOMER DETAILS BLOCK */
+
+#foodnatiOrderDetailsPage .fod-address-block {
+  width: 100%;
+  padding: 8px 0;
+}
+
+/* SIDE HEADING */
+
+#foodnatiOrderDetailsPage .fod-address-heading {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+
+  margin: 0 0 12px;
+  padding: 0;
+
+  font-family: Poppins, Arial, sans-serif;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.4;
+  color: #17243b;
+  text-align: left;
+}
+
+/* LOCATION ICON */
+
+#foodnatiOrderDetailsPage .fod-address-heading i {
+  width: 17px;
+  font-size: 15px;
+  color: #17243b;
+  text-align: center;
+  flex-shrink: 0;
+}
+
+/* CUSTOMER NAME */
+
+#foodnatiOrderDetailsPage .fod-address-name {
+  font-family: Poppins, Arial, sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.5;
+  color: #17243b;
+}
+
+/* MOBILE NUMBER */
+
+#foodnatiOrderDetailsPage .fod-address-mobile {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+
+  margin-top: 5px;
+
+  font-family: Poppins, Arial, sans-serif;
+  font-size: 12px;
+  font-weight: 400;
+  color: #555555;
+}
+
+/* PHONE ICON */
+
+#foodnatiOrderDetailsPage .fod-address-mobile i {
+  font-size: 11px;
+  color: #777777;
+}
+
+/* DELIVERY ADDRESS */
+
+#foodnatiOrderDetailsPage .fod-address-text {
+  margin-top: 6px;
+
+  font-family: Poppins, Arial, sans-serif;
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 1.7;
+  color: #777777;
+
+  overflow-wrap: anywhere;
+}
+
+/* MOBILE RESPONSIVE */
+
+@media (max-width: 380px) {
+
+  #foodnatiOrderDetailsPage .fod-address-heading {
+    font-size: 14px;
+    gap: 8px;
+  }
+
+  #foodnatiOrderDetailsPage .fod-address-heading i {
+    font-size: 14px;
+  }
+
+  #foodnatiOrderDetailsPage .fod-address-name {
+    font-size: 13px;
+  }
+
+  #foodnatiOrderDetailsPage .fod-address-mobile,
+  #foodnatiOrderDetailsPage .fod-address-text {
+    font-size: 11px;
+  }
+}
+
+
+/* ======================================
+   FOODNATI FULL WIDTH SCROLLING TEXT
+====================================== */
+
+/* MAIN SCROLLING CONTAINER */
+
+#foodnatiOrderDetailsPage .fod-scrolling-news {
+  width: calc(100% + 24px);
+
+  /* TOP GAP */
+  margin: 30px -12px 12px;
+
+  /* REDUCED HEIGHT */
+  padding: 7px 0;
+
+  background: #fff0f5;
+  border-radius: 0;
+
+  overflow: hidden;
+  white-space: nowrap;
+  box-sizing: border-box;
+}
+
+/* MOVING TRACK */
+
+#foodnatiOrderDetailsPage .fod-scrolling-track {
+  display: flex;
+  align-items: center;
+  width: max-content;
+
+  animation: fodNewsMove 14s linear infinite;
+  will-change: transform;
+}
+
+/* SCROLLING TEXT */
+
+#foodnatiOrderDetailsPage .fod-scrolling-track span {
+  flex-shrink: 0;
+  padding-right: 28px;
+
+  font-family: Poppins, Arial, sans-serif;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 18px;
+
+  color: #333333;
+  white-space: nowrap;
+}
+
+/* RIGHT TO LEFT ANIMATION */
+
+@keyframes fodNewsMove {
+  from {
+    transform: translateX(0);
+  }
+
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* SMALL MOBILE SCREENS */
+
+@media (max-width: 380px) {
+  #foodnatiOrderDetailsPage .fod-scrolling-news {
+    padding: 6px 0;
+  }
+
+  #foodnatiOrderDetailsPage .fod-scrolling-track span {
+    font-size: 11px;
+    line-height: 17px;
+  }
+}
+
+/* BOTTOM SHEET SWIPE FIX */
+
+#foodnatiOrderDetailsPage .fod-main-sheet {
+  bottom: 0;
+  min-height: 70px;
+  transition: height 0.3s ease;
+}
+
+#foodnatiOrderDetailsPage .fod-main-sheet.is-expanded {
+  height: 85dvh;
+}
+
+#foodnatiOrderDetailsPage .fod-main-sheet-drag {
+  width: 100%;
+  min-height: 28px;
+  padding: 8px 0 5px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  touch-action: none;
+  -webkit-user-select: none;
+  user-select: none;
+
+  cursor: grab;
+  flex-shrink: 0;
+}
+
+#foodnatiOrderDetailsPage .fod-main-sheet-drag:active {
+  cursor: grabbing;
+}
+
+#foodnatiOrderDetailsPage .fod-main-sheet-handle {
+  width: 42px;
+  height: 5px;
+  background: #cbd0d6;
+  border-radius: 10px;
+}
+
+#foodnatiOrderDetailsPage .fod-main-sheet-content {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* RESPONSIVE BOTTOM SHEET */
+
+#foodnatiOrderDetailsPage .fod-main-sheet {
+  bottom: 0;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: height 0.3s ease;
+}
+
+/* EXPANDED HEIGHT BASED ON SCREEN */
+
+#foodnatiOrderDetailsPage .fod-main-sheet.is-expanded {
+  height: 85vh;
+  height: 85dvh;
+  max-height: 90dvh;
+}
+
+/* DRAG HANDLE */
+
+#foodnatiOrderDetailsPage .fod-main-sheet-drag {
+  flex-shrink: 0;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+/* CONTENT SCROLL */
+
+#foodnatiOrderDetailsPage .fod-main-sheet-content {
+  flex: 1 1 auto;
+  min-height: 0;
+
+  overflow-y: auto;
+  overflow-x: hidden;
+
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-y: contain;
+  touch-action: pan-y;
+}
+
+#foodnatiOrderDetailsPage .fod-main-sheet-content {
+  overflow-y: auto;
+  overflow-x: hidden;
+  min-height: 0;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-y: contain;
+  touch-action: pan-y;
+}
+
+/* SMOOTH SHEET DRAG — keep original design and bottom anchoring */
+#foodnatiOrderDetailsPage .fod-main-sheet {
+  bottom: 0 !important;
+  transition: height 420ms cubic-bezier(.22,1,.36,1);
+  will-change: height;
+}
+#foodnatiOrderDetailsPage .fod-main-sheet.fod-is-dragging {
+  transition: none !important;
+}
+#foodnatiOrderDetailsPage .fod-main-sheet-drag {
+  touch-action: none;
+}
+
+/* Completed order receipt — approved sample geometry */
+#foodnatiOrderDetailsPage .fod-receipt-brand{display:none}
+#foodnatiOrderDetailsPage.fod-terminal-mode{--fod-receipt-color:#FF007F;--fod-receipt-fade:#FF8FBC}
+#foodnatiOrderDetailsPage.fod-terminal-mode.fod-receipt-cancelled{--fod-receipt-color:#dc2626;--fod-receipt-fade:#fca5a5}
+#foodnatiOrderDetailsPage.fod-terminal-mode .fod-topspace,#foodnatiOrderDetailsPage.fod-terminal-mode .fod-header{background:var(--fod-receipt-color);border:0;box-shadow:none}
+#foodnatiOrderDetailsPage.fod-terminal-mode .fod-title{display:none}
+#foodnatiOrderDetailsPage.fod-terminal-mode .fod-receipt-brand{display:block;position:absolute;left:50%;transform:translateX(-50%);font-family:Fredoka,sans-serif;font-size:29px;font-weight:600;line-height:1;color:#fff;text-transform:lowercase;white-space:nowrap;pointer-events:none}
+#foodnatiOrderDetailsPage.fod-terminal-mode .fod-back,#foodnatiOrderDetailsPage.fod-terminal-mode .fod-help{color:white;background:transparent;border:0;box-shadow:none}
+#foodnatiOrderDetailsPage.fod-terminal-mode .fod-terminal-scroll{padding:0 20px 28px}
+#foodnatiOrderDetailsPage .fod-receipt-section{margin:0 -20px;padding:14px 12px 25px;background:linear-gradient(to bottom,var(--fod-receipt-color) 0%,var(--fod-receipt-fade) 65%,#fff 100%);overflow:hidden}
+#foodnatiOrderDetailsPage .fod-receipt-printer{position:relative;width:100%;max-width:550px;margin:0 auto;padding-top:13px;isolation:isolate}
+#foodnatiOrderDetailsPage .fod-receipt-outer{position:absolute;top:0;left:0;right:0;height:32px;background:rgba(255,255,255,.15);border:3px solid rgba(255,255,255,.13);border-radius:12px;box-shadow:inset 0 3px 5px rgba(255,255,255,.12),0 2px 5px rgba(0,0,0,.05);z-index:1}
+#foodnatiOrderDetailsPage .fod-receipt-inner{position:absolute;top:8px;left:9px;right:9px;height:16px;background:#064321;border-radius:6px;box-shadow:inset 0 3px 5px rgba(0,0,0,.65),0 1px 2px rgba(255,255,255,.30);z-index:2}
+#foodnatiOrderDetailsPage .fod-receipt-window{position:relative;margin:0 15px;padding-bottom:8px;overflow:hidden;z-index:3}
+#foodnatiOrderDetailsPage .fod-receipt-paper{position:relative;width:100%;min-height:280px;padding:20px 12px;text-align:center;background:linear-gradient(to bottom,#d8e4db 0px,#f5f8f5 12px,#fff 25px);border-radius:4px 4px 0 0;}
+#foodnatiOrderDetailsPage.fod-terminal-mode .fod-receipt-paper{animation:fodReceiptPrint 1.8s cubic-bezier(.25,.7,.25,1) both}
+#foodnatiOrderDetailsPage .fod-receipt-paper::after{content:"";position:absolute;top:100%;left:0;right:0;height:8px;background:linear-gradient(135deg,#fff 50%,transparent 51%) 0 0/16px 8px,linear-gradient(225deg,#fff 50%,transparent 51%) 0 0/16px 8px}
+#foodnatiOrderDetailsPage .fod-receipt-paper .fod-terminal-heading{flex-direction:column;gap:8px;margin-bottom:10px}
+#foodnatiOrderDetailsPage #fodReceiptDate,#foodnatiOrderDetailsPage #fodReceiptTime,#foodnatiOrderDetailsPage .fod-receipt-label{font-size:12px;color:#777;line-height:1.5}
+#foodnatiOrderDetailsPage .fod-receipt-label{margin-top:12px}
+#foodnatiOrderDetailsPage #fodReceiptAmount{font-family:Arial,sans-serif;font-size:28px;font-weight:700;color:#222}
+#foodnatiOrderDetailsPage #fodReceiptPayment{font-size:13px;font-weight:600}
+@keyframes fodReceiptPrint{from{transform:translateY(calc(-100% - 8px))}to{transform:translateY(0)}}
+@media(prefers-reduced-motion:reduce){#foodnatiOrderDetailsPage.fod-terminal-mode .fod-receipt-paper{animation:none}}
+
+/* Delivered receipt: solid green status badge only. */
+#foodnatiOrderDetailsPage .fod-terminal-screen:not(.is-cancelled) .fod-terminal-symbol {
+  background:#16a34a;
+  color:#ffffff;
+}
+#foodnatiOrderDetailsPage .fod-terminal-screen .fod-currency-symbol {
+  font-family:Arial,sans-serif;
+  font-size:inherit;
+  font-weight:inherit;
+}
+#foodnatiOrderDetailsPage #fodReceiptAmount {font-family:inherit;}
+
+/* Approved compact receipt */
+#foodnatiOrderDetailsPage .fod-receipt-paper{min-height:330px;padding:25px 12px 20px}
+#foodnatiOrderDetailsPage .fod-receipt-paper .fod-terminal-heading{gap:9px;margin-bottom:3px}
+#foodnatiOrderDetailsPage .fod-receipt-paper .fod-terminal-symbol{width:46px;height:46px;font-size:24px}
+#foodnatiOrderDetailsPage .fod-receipt-paper .fod-terminal-heading h2{font-family:Poppins,sans-serif;font-size:19px;font-weight:600;line-height:1.4;color:#17243b}
+#foodnatiOrderDetailsPage .fod-terminal-screen.is-cancelled .fod-receipt-paper .fod-terminal-symbol{background:#dc2626;color:#fff}
+#foodnatiOrderDetailsPage .fod-receipt-pop{width:150px;max-width:100%;margin:-10px auto 0;display:flex;flex-direction:column;align-items:center}
+#foodnatiOrderDetailsPage .fod-receipt-pop img{display:block;width:100%;height:150px;object-fit:contain}
+#foodnatiOrderDetailsPage .fod-receipt-pop-line{position:relative;width:100%;height:1px;background:#000;margin-top:-30px;z-index:2}
+#foodnatiOrderDetailsPage .fod-receipt-paper .fod-receipt-label{margin-top:12px;font-size:13px;font-weight:500;color:#555}
+#foodnatiOrderDetailsPage #fodReceiptAmount{display:inline-flex;width:fit-content;max-width:100%;margin-top:5px;padding:3px 10px 3px 6px;background:#FFE500;color:#000;font-family:Poppins,Arial,sans-serif;font-size:20px;font-weight:700;line-height:1.2;white-space:nowrap;border-radius:3px 0 0 3px;clip-path:polygon(0 0,100% 0,calc(100% - 5px) 12.5%,100% 25%,calc(100% - 5px) 37.5%,100% 50%,calc(100% - 5px) 62.5%,100% 75%,calc(100% - 5px) 87.5%,100% 100%,0 100%)}
+#foodnatiOrderDetailsPage #fodReceiptTime[hidden],#foodnatiOrderDetailsPage #fodReceiptPayment[hidden]{display:none!important}
+
+/* Hide the image underline only for cancelled orders. */
+#foodnatiOrderDetailsPage .fod-terminal-screen.is-cancelled .fod-receipt-pop-line {
+  display: none;
+}
+
+/* Smaller image only for cancelled receipts. */
+#foodnatiOrderDetailsPage .fod-terminal-screen.is-cancelled .fod-receipt-pop img {
+  width: 110px;
+  max-width: 100%;
+  height: 110px;
+}
+
+/* Cancelled receipt: keep total below the image, without overlap. */
+#foodnatiOrderDetailsPage .fod-terminal-screen.is-cancelled .fod-receipt-pop {
+  width: 110px;
+  margin: 0 auto;
+}
+#foodnatiOrderDetailsPage .fod-terminal-screen.is-cancelled .fod-receipt-paper .fod-receipt-label {
+  display: block;
+  position: relative;
+  margin: 5px 0 0;
+  text-align: center;
+}
+#foodnatiOrderDetailsPage .fod-terminal-screen.is-cancelled #fodReceiptAmount {
+  display: flex;
+  position: relative;
+  margin: 5px auto 0;
+}
+
+/* Consistent standard rupee glyph, without changing amounts. */
+#foodnatiOrderDetailsPage .fod-currency-symbol{font-family:Arial,sans-serif!important;font-size:inherit;font-weight:inherit;line-height:inherit;}
+
+/* Expand the existing map without recreating it. */
+#foodnatiOrderDetailsPage .fod-outer-container{position:relative}
+#foodnatiOrderDetailsPage .fod-map-expand{position:absolute;top:22px;right:22px;z-index:5;width:34px;height:34px;border:0;border-radius:9px;background:#fff;color:#17243b;display:grid;place-items:center;font-size:16px;cursor:pointer;box-shadow:0 1px 5px #0002}
+#foodnatiOrderDetailsPage .fod-map-summary{display:none}
+#foodnatiOrderDetailsPage.fod-map-full .fod-content{padding:0!important;overflow:hidden!important}
+#foodnatiOrderDetailsPage.fod-map-full .fod-outer-container{position:static;padding:0!important;min-height:0!important;border-radius:0!important}
+#foodnatiOrderDetailsPage.fod-map-full .fod-map-container{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;border-radius:0!important;z-index:40}
+#foodnatiOrderDetailsPage.fod-map-full .fod-map-expand{position:absolute;top:calc(12px + env(safe-area-inset-top,0px));right:14px;z-index:42}
+#foodnatiOrderDetailsPage.fod-map-full .fod-map-summary{display:flex;position:absolute;left:16px;right:16px;bottom:calc(30px + env(safe-area-inset-bottom,0px));z-index:41;flex-direction:column;align-items:center;gap:4px;pointer-events:none;background:transparent;color:#17243b;text-align:center;text-shadow:0 0 4px white,0 0 8px white,1px 1px 2px white;font-size:14px;font-weight:600}
+#foodnatiOrderDetailsPage.fod-map-full .fod-map-live-status{font-size:19px;font-weight:700}
+#foodnatiOrderDetailsPage.fod-map-full .fod-main-sheet{visibility:hidden!important;pointer-events:none!important}
+
+/* Bottom-right map controls; left-aligned transparent live summary. */
+#foodnatiOrderDetailsPage .fod-map-frame-wrap{position:relative;width:100%}
+#foodnatiOrderDetailsPage .fod-map-expand{top:auto;bottom:28px;right:10px}
+#foodnatiOrderDetailsPage.fod-map-full .fod-map-frame-wrap{position:static}
+#foodnatiOrderDetailsPage.fod-map-full .fod-map-expand{top:auto;bottom:calc(35px + env(safe-area-inset-bottom,0px));right:14px;z-index:42}
+#foodnatiOrderDetailsPage.fod-map-full .fod-map-summary{left:16px;right:64px;align-items:flex-start;text-align:left;bottom:calc(35px + env(safe-area-inset-bottom,0px))}
+
+/* Full-screen tracking: floating bottom details sheet above the map. */
+#foodnatiOrderDetailsPage.fod-map-full .fod-map-summary{
+  left:0;right:0;bottom:0;z-index:41;
+  padding:24px 64px calc(22px + env(safe-area-inset-bottom,0px)) 18px;
+  background:#fff;border-radius:24px 24px 0 0;
+  box-shadow:0 -4px 20px rgba(23,36,59,.12);
+  text-shadow:none;pointer-events:auto;gap:5px;
+  animation:fodMapSheetEnter .25s ease-out both;
+}
+#foodnatiOrderDetailsPage .fod-map-sheet-handle{position:absolute;top:8px;left:50%;transform:translateX(-50%);width:36px;height:4px;border-radius:4px;background:#d1d5db}
+#foodnatiOrderDetailsPage.fod-map-full .fod-map-expand{bottom:calc(28px + env(safe-area-inset-bottom,0px));box-shadow:none;background:#f3f4f6}
+@keyframes fodMapSheetEnter{from{transform:translateY(100%)}to{transform:translateY(0)}}
+@media(prefers-reduced-motion:reduce){#foodnatiOrderDetailsPage.fod-map-full .fod-map-summary{animation:none}}
+
+/* Full-screen collapse control: top-right glass circle. */
+#foodnatiOrderDetailsPage.fod-map-full .fod-map-expand{
+  top:calc(38px + env(safe-area-inset-top,0px));bottom:auto;right:14px;
+  width:40px;height:40px;border-radius:50%;
+  background:rgba(255,255,255,.58);border:1px solid rgba(255,255,255,.75);
+  -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);
+  box-shadow:0 2px 10px rgba(23,36,59,.12);
+}
+#foodnatiOrderDetailsPage.fod-map-full .fod-map-summary{padding-right:18px}
+
+/* Expanded map summary refresh */
+#foodnatiOrderDetailsPage:not(.fod-map-full) .fod-map-expand{bottom:24px}
+#foodnatiOrderDetailsPage.fod-map-full .fod-map-summary{background:#fff0f6;padding-left:112px;padding-right:18px;min-height:112px;box-sizing:border-box;overflow:hidden}
+#foodnatiOrderDetailsPage .fod-map-character{position:absolute;left:12px;right:auto;bottom:calc(12px + env(safe-area-inset-bottom,0px));width:90px;height:90px;object-fit:contain;pointer-events:none}
+#foodnatiOrderDetailsPage .fod-map-live-area{font-size:11px;font-weight:500;color:#a31358;line-height:1.4}
+#foodnatiOrderDetailsPage .fod-map-live-area[hidden],#foodnatiOrderDetailsPage .fod-map-character[hidden]{display:none!important}
+#foodnatiOrderDetailsPage .fod-map-live-pay{font-size:12px;line-height:1.4}
+
+/* Compact payment and item-count pill, expanded map only. */
+#foodnatiOrderDetailsPage.fod-map-full .fod-map-live-pay{
+  display:inline-block;align-self:flex-start;max-width:100%;box-sizing:border-box;
+  padding:6px 10px;background:#fff;border:1px solid #efc5d8;border-radius:9px;
+  font-family:Poppins,Arial,sans-serif;font-size:12px;font-weight:600;
+  line-height:1.4;color:#17243b;letter-spacing:.1px;
+}
