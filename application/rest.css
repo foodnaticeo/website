@@ -1,0 +1,832 @@
+
+/* =========================================
+   METHAI EXPLORE RESTAURANTS - COMPACT
+========================================= */
+/* Android - Remove black tap highlight */
+html.fn-rest-android #restaurants,
+html.fn-rest-android #restaurants *,
+html.fn-rest-android #mr-detail-screen,
+html.fn-rest-android #mr-detail-screen * {
+    -webkit-tap-highlight-color: transparent !important;
+}
+.mithai-restaurants-section {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 8px 11px 26px;
+  background: #fff;
+  box-sizing: border-box;
+  overflow: hidden;
+}
+
+.mr-restaurant-box {
+  position:relative; width:100%; min-width:0; padding:13px; background:#fff; border:1px solid #e5e5e5; border-radius:15px; box-shadow:0 3px 12px rgba(0,0,0,.07); box-sizing:border-box; overflow:hidden; font-family:Arial,sans-serif;
+}
+
+/* Restaurant name FIRST */
+
+.mr-restaurant-header {
+  position:relative; z-index:1; padding-right:72px; min-height:0;
+}
+
+.mr-restaurant-name {
+  margin:0 0 6px; color:#17243B; font-size:17px; font-weight:700; line-height:1.3; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+}
+
+/* Rating + time + category */
+
+.mr-restaurant-meta {
+  display:flex; align-items:center; flex-wrap:wrap; gap:5px; font-size:11px; color:#666;
+}
+
+.mr-rating-group {
+  display:inline-flex; align-items:center; gap:5px; color:#222; font-weight:700;
+}
+
+.mr-rating-star {
+  position:relative; display:flex; align-items:center; justify-content:center; width:14px; height:14px; min-width:14px; min-height:14px; flex-shrink:0; border-radius:50%; background:#11894b; padding:0; line-height:0;
+}
+
+.mr-meta-separator {
+  color: #888;
+}
+
+.mr-cuisines {
+  color: #626262;
+}
+
+/* Same stamp on every restaurant */
+
+.mr-lowest-stamp {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 75px;
+  height: 75px;
+  object-fit: contain;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Items at lowest price */
+
+.mr-lowest-price {
+  display:flex; align-items:center; gap:6px; color:#FF007F; font-size:13px; font-weight:600; margin:0 0 12px;
+}
+
+.mr-percent-icon {
+  width:23px; height:23px; flex:0 0 23px; border-radius:6px; background:#fff0f6; color:#FF007F; display:grid; place-items:center; font-size:14px; font-weight:700;
+}
+
+.mr-rating-star svg { display:block; width:10px; height:10px; flex-shrink:0; fill:#fff; }
+.mr-header-divider { height:1px; background:#e8e8e8; margin:10px 0; }
+/* Icon box sizing */
+
+.mr-rating-star,
+.mr-percent-icon {
+  box-sizing: border-box;
+  vertical-align: middle;
+}
+
+/* =========================================
+   PRODUCT CARDS - EXISTING FOODNATI STYLE
+========================================= */
+
+.mr-products-scroll {
+  display: flex;
+  align-items: stretch;
+  gap: 9px;
+  width: 100%;
+  min-width: 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 2px 1px 8px;
+  box-sizing: border-box;
+  scroll-snap-type: x mandatory;
+  overscroll-behavior-x: contain;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+}
+
+.mr-products-scroll::-webkit-scrollbar {
+  display: none;
+}
+
+.mithai-restaurants-section
+.mr-products-scroll
+.foodnati-item-card {
+  flex: 0 0 calc((100% - 18px) / 2.3);
+  width: calc((100% - 18px) / 2.3);
+  min-width: 0;
+  max-width: none;
+  box-sizing: border-box;
+  scroll-snap-align: start;
+  cursor: pointer;
+}
+
+.mithai-restaurants-section .foodnati-image-wrap {
+  width: 100%;
+  position: relative;
+}
+
+.mithai-restaurants-section .foodnati-item-image {
+  width: 100%;
+  display: block;
+}
+
+.mithai-restaurants-section .foodnati-item-content {
+  min-width: 0;
+}
+
+.mithai-restaurants-section .foodnati-item-restaurant {
+  display: none;
+}
+
+.mithai-restaurants-section .foodnati-item-name {
+  font-size: 11px;
+  line-height: 1.4;
+}
+
+.mithai-restaurants-section .foodnati-item-quantity {
+  font-size: 10px;
+}
+
+.mithai-restaurants-section .foodnati-item-price {
+  font-size: 12px;
+}
+
+.mithai-restaurants-section .foodnati-price-comparison,
+.mithai-restaurants-section .foodnati-comparison-label {
+  font-size: 9px;
+}
+
+/* Buttons inherit original design */
+
+.mithai-restaurants-section .foodnati-add-btn,
+.mithai-restaurants-section .foodnati-card-qty-control {
+  z-index: 3;
+}
+
+.mr-message {
+  padding: 18px 12px;
+  color: #777;
+  font: 12px 'Poppins', sans-serif;
+  text-align: center;
+}
+
+/* Desktop */
+
+@media (min-width: 700px) {
+  .mithai-restaurants-section {
+    padding: 12px 20px 30px;
+    gap: 17px;
+  }
+
+  .mr-restaurant-box {
+    padding: 19px;
+  }
+
+
+
+  .mr-lowest-stamp {
+    width: 95px;
+    height: 95px;
+  }
+
+  .mithai-restaurants-section
+  .mr-products-scroll
+  .foodnati-item-card {
+    flex: 0 0 calc((100% - 27px) / 4);
+    width: calc((100% - 27px) / 4);
+  }
+}
+
+/* Small mobiles */
+
+@media (max-width: 380px) {
+  .mithai-restaurants-section {
+    padding-left: 9px;
+    padding-right: 9px;
+  }
+
+  .mr-restaurant-box {
+    padding: 11px 9px;
+  }
+
+
+
+  .mr-lowest-stamp {
+    width: 67px;
+    height: 67px;
+  }
+}
+
+/* RESTAURANT CARD SHIMMER */
+
+@keyframes restaurantShimmer {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+.mr-loading-shimmer {
+  background: linear-gradient(
+    90deg,
+    #eeeeee 0%,
+    #f8f8f8 40%,
+    #e8e8e8 50%,
+    #f8f8f8 60%,
+    #eeeeee 100%
+  );
+  background-size: 200% 100%;
+  animation: restaurantShimmer 1.3s linear infinite;
+}
+
+.mr-loading-card {
+  pointer-events: none;
+}
+
+.mr-loading-name {
+  width: 55%;
+  height: 19px;
+  border-radius: 6px;
+  margin-bottom: 10px;
+}
+
+.mr-loading-meta {
+  width: 75%;
+  height: 12px;
+  border-radius: 5px;
+  margin-bottom: 15px;
+}
+
+.mr-loading-price {
+  width: 40%;
+  height: 20px;
+  border-radius: 6px;
+  margin-bottom: 15px;
+}
+
+.mr-loading-products {
+  display: flex;
+  gap: 9px;
+  width: 100%;
+  overflow: hidden;
+}
+
+.mr-loading-product {
+  flex: 0 0 calc((100% - 18px) / 2.3);
+  min-width: 0;
+}
+
+.mr-loading-image {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  border-radius: 12px;
+  margin-bottom: 9px;
+}
+
+.mr-loading-line {
+  height: 11px;
+  width: 90%;
+  border-radius: 5px;
+  margin-bottom: 7px;
+}
+
+.mr-loading-line.short {
+  width: 55%;
+}
+
+.mr-loading-stamp {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+}
+
+@media (min-width: 700px) {
+  .mr-loading-product {
+    flex: 0 0 calc((100% - 27px) / 4);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mr-loading-shimmer {
+    animation: none;
+    background: #eee;
+  }
+}
+
+
+/* LOW PRICES RIBBON */
+
+.mr-low-price-ribbon {
+  position: relative;
+  display: table;
+  width: max-content;
+
+  background: #E82B65;
+  color: #fff;
+
+  padding: 5px 13px 5px 9px;
+  margin: 0 0 10px -13px;
+
+  font-family: 'Poppins', sans-serif;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  line-height: 1.2;
+
+  clip-path: polygon(
+    0 0,
+    100% 0,
+    calc(100% - 9px) 50%,
+    100% 100%,
+    0 100%
+  );
+  z-index: 2;
+}
+
+/* Small mobile */
+@media (max-width: 380px) {
+  .mr-low-price-ribbon {
+    margin-left: -9px;
+  }
+}
+
+
+/* FULL WIDTH IMAGE - NO LEFT RIGHT GAP */
+
+.mr-after-two-cards {
+  width: calc(100% + 22px);
+  margin: 0 -11px;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+.mr-after-two-cards img {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: 0;
+  padding: 0;
+  object-fit: cover;
+  border-radius: 0;
+}
+
+/* SMALL MOBILE */
+@media (max-width: 380px) {
+  .mr-after-two-cards {
+    width: calc(100% + 18px);
+    margin-left: -9px;
+    margin-right: -9px;
+  }
+}
+
+/* DESKTOP */
+@media (min-width: 700px) {
+  .mr-after-two-cards {
+    width: calc(100% + 40px);
+    margin-left: -20px;
+    margin-right: -20px;
+  }
+}
+
+
+
+.spotlight-banner,
+.spotlight-banner * {
+  box-sizing: border-box;
+}
+
+.spotlight-banner {
+  position: relative;
+  width: 100%;
+  height: 400px;
+  overflow: hidden;
+  isolation: isolate;
+  background: #faf9fb;
+  font-family: 'Fredoka', sans-serif;
+}
+
+/* BACK WALL */
+.spotlight-back {
+  position: absolute;
+  inset: 16% 8%;
+  background: #fff;
+  z-index: 1;
+}
+
+/* TOP CEILING */
+.spotlight-top {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 19%;
+  background: linear-gradient(
+    180deg,
+    #ffffff 0%,
+    #f6f1f8 40%,
+    #e4dce9 80%,
+    #d8cedf 100%
+  );
+  clip-path: polygon(0 0, 100% 0, 92% 100%, 8% 100%);
+  z-index: 3;
+}
+
+.spotlight-top::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 8%;
+  width: 84%;
+  height: 3px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    #d6c6db,
+    transparent
+  );
+}
+
+/* LEFT WALL */
+.spotlight-left {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 8%;
+  height: 100%;
+  background: linear-gradient(90deg, #ffffff, #e9e6ed);
+  clip-path: polygon(0 0, 100% 16%, 100% 84%, 0 100%);
+  z-index: 3;
+}
+
+/* RIGHT WALL */
+.spotlight-right {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 8%;
+  height: 100%;
+  background: linear-gradient(270deg, #ffffff, #eae7ed);
+  clip-path: polygon(100% 0, 0 16%, 0 84%, 100% 100%);
+  z-index: 3;
+}
+
+/* FLOOR */
+.spotlight-floor {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 16%;
+  background: linear-gradient(180deg, #f1eff2, #ffffff);
+  clip-path: polygon(8% 0, 92% 0, 100% 100%, 0 100%);
+  z-index: 2;
+}
+
+.spotlight-floor svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.spotlight-floor line {
+  stroke: #f0eef1;
+  stroke-width: .5;
+}
+
+/* HEADING */
+.spotlight-heading-wrap {
+  position: absolute;
+  top: 4%;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  z-index: 5;
+  white-space: nowrap;
+}
+
+.spotlight-heading-line {
+  width: 38px;
+  height: 3px;
+  border-radius: 20px;
+}
+
+.spotlight-heading-line:first-child {
+  background: linear-gradient(90deg, transparent, #e60091);
+}
+
+.spotlight-heading-line:last-child {
+  background: linear-gradient(90deg, #e60091, transparent);
+}
+
+.spotlight-title {
+  margin: 0;
+  font-family: 'Fredoka', sans-serif;
+  font-size: clamp(17px, 2.5vw, 30px);
+  font-weight: 600;
+  letter-spacing: .5px;
+  line-height: 1.2;
+  background: linear-gradient(
+    90deg,
+    #e60091 0%,
+    #ff459f 45%,
+    #9e55cb 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* VIDEO FRAME */
+.spotlight-video-frame {
+  position: absolute;
+  top: 16%;
+  left: 8%;
+  width: 84%;
+  height: 68%;
+  overflow: hidden;
+  background: #fff;
+  border: 4px solid #fff;
+  box-shadow:
+    0 0 0 1px #e5e1e6,
+    0 4px 12px #00000020,
+    0 0 20px #f2ddea;
+  z-index: 4;
+}
+
+.spotlight-video-frame video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+/* FOOD COURT BOARD */
+.spotlight-left-image {
+  position: absolute;
+  left: 0.25%;
+  top: 30.95%;
+  width: 10%;
+  height: 38%;
+  object-fit: contain;
+  object-position: center left;
+  z-index: 6;
+  pointer-events: none;
+}
+
+/* RIGHT CHARACTER */
+.spotlight-side-image {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 28%;
+  height: 80%;
+  object-fit: contain;
+  object-position: bottom right;
+  z-index: 6;
+  pointer-events: none;
+}
+
+/* MOBILE */
+@media (max-width: 600px) {
+  .spotlight-banner {
+    height: 250px;
+  }
+
+  .spotlight-heading-wrap {
+    top: 5%;
+    gap: 7px;
+  }
+
+  .spotlight-title {
+    font-size: 15px;
+    letter-spacing: 0;
+  }
+
+  .spotlight-heading-line {
+    width: 18px;
+    height: 2px;
+  }
+
+  .spotlight-video-frame {
+    border-width: 3px;
+  }
+
+  .spotlight-left-image {
+    left: 0.25%;
+    top: 30.95%;
+    width: 13%;
+    height: 35%;
+  }
+
+  .spotlight-side-image {
+    width: 35%;
+    height: 65%;
+  }
+}
+
+/* VIDEO SOUND BUTTON */
+.spotlight-sound-btn {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  z-index: 10;
+
+  width: 34px;
+  height: 34px;
+  padding: 8px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border: 1px solid rgba(255,255,255,.35);
+  border-radius: 50%;
+
+  background: rgba(20,20,20,.65);
+  color: #fff;
+
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+
+  cursor: pointer;
+  transition: background .2s ease;
+}
+
+.spotlight-sound-btn:hover {
+  background: #e60091;
+}
+
+.spotlight-sound-icon {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+  pointer-events: none;
+}
+
+@media (max-width: 600px) {
+  .spotlight-sound-btn {
+    width: 29px;
+    height: 29px;
+    right: 8px;
+    bottom: 8px;
+    padding: 6px;
+  }
+}
+
+
+
+/* ==========================================================
+   FOODNATI RESTAURANT CARDS - MINI GRADIENT QUANTITY BUTTON
+   30px circle, 75px left expansion, 3px up + 4px left
+   Bottom sheet and unrelated product cards stay unchanged.
+   ========================================================== */
+.mithai-restaurants-section .mr-card-controls,
+#mr-detail-screen .mr-card-controls {
+  position: absolute !important;
+  right: 0 !important;
+  bottom: 5px !important;
+  z-index: 30 !important;
+  width: 30px !important;
+  height: 30px !important;
+  overflow: visible !important;
+}
+/* Restaurant quantity — same isolated fixed icon layer as main products. */
+.fn-rest-anchor {
+ position:absolute; right:4px; bottom:3px; width:75px; height:30px;
+ z-index:30; overflow:visible; pointer-events:none; isolation:isolate;
+ transform:none; transition:none; animation:none; overflow-anchor:none;
+}
+.fn-rest-shell {
+ position:absolute; top:0; right:0; width:75px; height:30px;
+ color:#FF007F; pointer-events:none; transform:none; animation:none; transition:none;
+}
+.fn-rest-shell::before {
+ content:""; position:absolute; right:0; top:0; width:30px; height:30px;
+ box-sizing:border-box; border-radius:30px; border:1.25px solid #FF007F;
+ box-shadow:inset 0 0 0 1.25px #FF007F; background:#fff;
+ transition:width .20s cubic-bezier(.25,.8,.25,1); pointer-events:none;
+}
+.fn-rest-shell.expanded::before {width:75px}
+.fn-rest-anchor .fn-rest-btn {
+ all:unset; box-sizing:border-box; position:absolute; top:0;
+ width:30px; height:30px; display:block; color:#FF007F; cursor:pointer;
+ pointer-events:auto; touch-action:manipulation; -webkit-tap-highlight-color:transparent;
+ -webkit-appearance:none; appearance:none; transform:none; animation:none; transition:none;
+ z-index:2; border:0; padding:0; margin:0; background:transparent; outline:0;
+}
+.fn-rest-anchor .fn-rest-btn svg {
+ position:absolute; top:7.5px; left:7.5px; display:block; width:15px; height:15px;
+ pointer-events:none; transform:none; animation:none; transition:none;
+}
+.fn-rest-anchor .fn-rest-plus {right:0; opacity:1; contain:layout paint; isolation:isolate; backface-visibility:hidden; -webkit-backface-visibility:hidden; transform:translateZ(0);}
+.fn-rest-anchor .fn-rest-minus {left:0;opacity:0;pointer-events:none;transition:opacity .10s ease}
+.fn-rest-shell.expanded .fn-rest-minus {opacity:1;pointer-events:auto;transition-delay:.06s}
+.fn-rest-number {position:absolute;left:27.5px;top:5px;width:20px;height:20px;font:800 13px/20px Arial,sans-serif;text-align:center;overflow:hidden;opacity:0;pointer-events:none;transition:opacity .10s ease;contain:layout paint}
+.fn-rest-shell.expanded .fn-rest-number {opacity:1;transition-delay:.06s}
+.fn-rest-number span {position:absolute;inset:0;display:block;text-align:center}
+.fn-rest-out-up {animation:fnRestOutUp .18s ease both}
+.fn-rest-in-up {animation:fnRestInUp .18s ease both}
+.fn-rest-out-down {animation:fnRestOutDown .18s ease both}
+.fn-rest-in-down {animation:fnRestInDown .18s ease both}
+@keyframes fnRestOutUp {from{transform:translateY(0)}to{transform:translateY(-100%)}}
+@keyframes fnRestInUp {from{transform:translateY(100%)}to{transform:translateY(0)}}
+@keyframes fnRestOutDown {from{transform:translateY(0)}to{transform:translateY(100%)}}
+@keyframes fnRestInDown {from{transform:translateY(-100%)}to{transform:translateY(0)}}
+.mr-products-scroll {overflow-anchor:none;scroll-snap-type:none;scroll-behavior:auto}
+@media(prefers-reduced-motion:reduce){.fn-rest-shell::before,.fn-rest-btn,.fn-rest-number{transition:none}.fn-rest-number span{animation-duration:.001s}}
+
+/* Exact unavailable settings supplied by user. 24px min-height wins over 18px height. */
+.mithai-restaurants-section .mr-card-controls .mr-unavailable,
+#mr-detail-screen .mr-card-controls .mr-unavailable {
+  position: absolute !important;
+  right: 2px !important;
+  bottom: 2px !important;
+  min-width: 0 !important;
+  width: 51px !important;
+  height: 18px !important;
+  min-height: 24px !important;
+  padding: 0 4px !important;
+  font-size: 6px !important;
+  font-weight: 600 !important;
+  border-radius: 12px !important;
+  background: #f5f5f5 !important;
+  color: #999 !important;
+  border: 1px solid #ddd !important;
+  cursor: not-allowed !important;
+}
+
+/* FOODNATI - SMART STICKY SEARCH */
+
+#mr-detail-screen .mr-detail-sticky {
+  position: sticky !important;
+  top: 0 !important;
+  z-index: 1000 !important;
+
+  width: 100%;
+  margin: 0 !important;
+  padding: 8px 0 15px !important;
+  background: #ffffff !important;
+  box-sizing: border-box;
+}
+
+/* Extra white space only after scrolling */
+#mr-detail-screen .mr-detail-sticky.is-stuck {
+  padding-top: 60px !important;
+}
+
+#mr-detail-screen .mr-detail-sticky .mr-detail-search,
+#mr-detail-screen .mr-detail-sticky .mr-detail-filters {
+  position: relative !important;
+  top: auto !important;
+}
+
+/* Restaurant detail deal: original slot, left aligned with panel content. */
+#mr-detail-screen .mr-detail-panel > .fn-price-deal {
+  display:flex; align-items:center; justify-content:flex-start !important;
+  align-self:flex-start !important; width:100%; box-sizing:border-box;
+  margin:0 !important; padding:0 !important; gap:6px;
+  text-align:left !important; background:transparent;
+}
+#mr-detail-screen .fn-deal-eyes {display:inline-flex;align-items:center;flex-shrink:0;}
+#mr-detail-screen .fn-deal-eye {position:relative;width:20px;height:20px;box-sizing:border-box;display:flex;align-items:center;justify-content:center;background:#fff;border:1.5px solid #E82B65;border-radius:50%;overflow:hidden;transform-origin:center;animation:fnEyeBlink 3s ease-in-out infinite;}
+#mr-detail-screen .fn-deal-eye + .fn-deal-eye {margin-left:-4px;}
+#mr-detail-screen .fn-deal-eye svg {position:absolute;top:50%;left:50%;width:15px;height:15px;fill:#E82B65;transform:translate(-50%,-50%) translateX(2px);animation:fnHeartLook 3s ease-in-out infinite;}
+#mr-detail-screen .fn-deal-text {font-family:Poppins,sans-serif;font-size:12px;font-weight:700;line-height:1.4;letter-spacing:-.3px;color:#E82B65;text-transform:none;text-align:left;}
+@keyframes fnEyeBlink {0%,44%,54%,100%{transform:scaleY(1)}48%,50%{transform:scaleY(.08)}}
+@keyframes fnHeartLook {0%,40%,80%,100%{transform:translate(-50%,-50%) translateX(2px)}55%,65%{transform:translate(-50%,-50%) translateX(0px)}}
+@media(prefers-reduced-motion:reduce){#mr-detail-screen .fn-deal-eye,#mr-detail-screen .fn-deal-eye svg{animation:none}}
+
+/* Match the original main product quantity font; Android alignment only. */
+html.fn-rest-android .fn-rest-number {
+  -webkit-text-size-adjust:100%; text-size-adjust:100%;
+}
+html.fn-rest-android .fn-rest-number > span {
+  position:absolute; inset:0; width:100%; height:100%;
+  display:flex !important; align-items:center; justify-content:center;
+  font:800 13px/1 Arial,sans-serif !important;
+  padding:0 !important; margin:0 !important; box-sizing:border-box;
+  -webkit-text-size-adjust:100%; text-size-adjust:100%;
+}
+
+/* Android only: compact restaurant detail top navigation. */
+html.fn-rest-android #mr-detail-screen .mr-detail-nav {
+  top: 29px !important;
+  padding-top: 0 !important;
+  margin-top: 0 !important;
+}
