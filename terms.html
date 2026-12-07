@@ -1,0 +1,349 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Terms &amp; Conditions | Foodnati</title><link rel="icon" href="foodnati/logo.png"><link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet"><style>
+:root {
+  --primary: #ff3b82;
+  --primary-soft: #fff0f5;
+  --heading: #17243b;
+  --body: #475467;
+  --muted: #8992a3;
+  --border: #e9edf2;
+  --white: #ffffff;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 100px;
+}
+
+body {
+  background: var(--white);
+  font-family: "Poppins", sans-serif;
+  color: var(--body);
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+button {
+  font-family: inherit;
+}
+
+/* NAVBAR */
+.fn-navbar {
+  height: 68px;
+  width: 100%;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: #fff;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 6%;
+  gap: 20px;
+}
+
+.fn-logo {
+  font-family: "Fredoka", sans-serif;
+  font-size: 29px;
+  font-weight: 600;
+  letter-spacing: -0.6px;
+  white-space: nowrap;
+}
+
+.fn-logo .food {
+  color: var(--heading);
+}
+
+.fn-logo .nati {
+  color: var(--primary);
+}
+
+.fn-nav-right {
+  display: flex;
+  align-items: center;
+  gap: 30px;
+}
+
+.fn-nav-right a {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--body);
+  white-space: nowrap;
+  transition: color .2s;
+}
+
+.fn-nav-right a:hover,
+.fn-nav-right a.active {
+  color: var(--primary);
+}
+
+/* HERO */
+.fn-hero {
+  padding: 70px 24px 55px;
+  text-align: center;
+  background: linear-gradient(
+    180deg,
+    #fff6f9 0%,
+    #ffffff 100%
+  );
+}
+
+.fn-eyebrow {
+  color: var(--primary);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.fn-hero h1 {
+  font-family: "Fredoka", sans-serif;
+  font-size: clamp(34px, 5vw, 52px);
+  font-weight: 600;
+  color: var(--heading);
+  margin: 14px 0 0;
+}
+
+/* MAIN LAYOUT */
+.fn-layout {
+  max-width: 1220px;
+  margin: 0 auto;
+  padding: 40px 24px 100px;
+  display: grid;
+  grid-template-columns: 255px minmax(0, 1fr);
+  gap: 55px;
+  align-items: start;
+}
+
+/* TABLE OF CONTENTS */
+.fn-toc {
+  position: sticky;
+  top: 95px;
+  max-height: calc(100vh - 120px);
+  overflow-y: auto;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 22px 18px;
+  scrollbar-width: thin;
+}
+
+.fn-toc h3 {
+  font-family: "Fredoka", sans-serif;
+  font-size: 17px;
+  color: var(--heading);
+  margin-bottom: 16px;
+}
+
+.fn-toc a {
+  display: block;
+  font-size: 11px;
+  line-height: 1.6;
+  padding: 8px 10px;
+  border-radius: 7px;
+  color: #667085;
+  transition: .2s;
+}
+
+.fn-toc a:hover,
+.fn-toc a.active {
+  background: var(--primary-soft);
+  color: var(--primary);
+}
+
+/* PRIVACY CONTENT */
+.fn-content {
+  min-width: 0;
+}
+
+.fn-intro {
+  font-size: 13px;
+  line-height: 2.1;
+  margin-bottom: 30px;
+}
+
+.fn-section {
+  padding: 30px 0;
+  border-top: 1px solid var(--border);
+  scroll-margin-top: 100px;
+}
+
+.fn-section h2 {
+  font-family: "Fredoka", sans-serif;
+  font-weight: 500;
+  color: var(--heading);
+  font-size: 23px;
+  margin-bottom: 15px;
+  line-height: 1.4;
+}
+
+.fn-section p {
+  font-size: 12.5px;
+  line-height: 2.1;
+  margin-bottom: 14px;
+}
+
+.fn-section ul {
+  padding-left: 22px;
+  margin: 14px 0;
+}
+
+.fn-section li {
+  font-size: 12.5px;
+  line-height: 2;
+  padding-bottom: 8px;
+}
+
+.fn-section strong {
+  color: var(--heading);
+  font-weight: 600;
+}
+
+/* LAST UPDATED */
+.fn-updated {
+  display: block;
+  margin-top: 40px;
+  padding: 20px 0 0;
+  border-top: 1px solid var(--border);
+  color: var(--muted);
+  font-size: 11px;
+  text-align: center;
+}
+
+/* FOOTER */
+.fn-footer {
+  background: #fafbfc;
+  border-top: 1px solid var(--border);
+  padding: 36px 24px;
+  text-align: center;
+}
+
+.fn-footer-logo {
+  font-family: "Fredoka", sans-serif;
+  font-size: 25px;
+  font-weight: 600;
+  color: var(--heading);
+}
+
+.fn-footer-logo span {
+  color: var(--primary);
+}
+
+.fn-footer p {
+  font-size: 11px;
+  color: #98a2b3;
+  margin-top: 10px;
+  line-height: 1.8;
+}
+
+/* BACK TO TOP */
+.fn-top-btn {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  width: 43px;
+  height: 43px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--primary);
+  color: #fff;
+  font-size: 20px;
+  cursor: pointer;
+  box-shadow: 0 5px 18px #ff3b8233;
+  opacity: 0;
+  visibility: hidden;
+  transition: .25s;
+  z-index: 20;
+}
+
+.fn-top-btn.show {
+  opacity: 1;
+  visibility: visible;
+}
+
+/* TABLET */
+@media(max-width: 900px) {
+  .fn-layout {
+    display: block;
+    max-width: 850px;
+  }
+
+  .fn-toc {
+    position: relative;
+    top: auto;
+    max-height: 260px;
+    margin-bottom: 36px;
+  }
+}
+
+/* MOBILE */
+@media(max-width: 600px) {
+  .fn-navbar {
+    height: 60px;
+    padding: 0 15px;
+    gap: 12px;
+  }
+
+  .fn-logo {
+    font-size: 23px;
+  }
+
+  .fn-nav-right {
+    gap: 12px;
+  }
+
+  .fn-nav-right a {
+    font-size: 10px;
+  }
+
+  .fn-hero {
+    padding: 48px 18px 38px;
+  }
+
+  .fn-hero h1 {
+    font-size: 35px;
+  }
+
+  .fn-layout {
+    padding: 25px 18px 75px;
+  }
+
+  .fn-section {
+    padding: 24px 0;
+  }
+
+  .fn-section h2 {
+    font-size: 20px;
+  }
+
+  .fn-section p,
+  .fn-section li {
+    font-size: 12px;
+  }
+
+  .fn-top-btn {
+    right: 17px;
+    bottom: 18px;
+  }
+}
+
+@media(max-width: 360px) {
+  .fn-logo {
+    font-size: 20px;
+  }
+
+  .fn-nav-right a {
+    font-size: 9px;
+  }
+}
+
+.fn-logo{color:#F5036D} .fn-nav-right{font-size:13px;font-weight:600;color:var(--heading)} .fn-section{scroll-margin-top:0} .fn-toc a:focus-visible{outline:2px solid var(--primary)} </style></head><body><header class="fn-navbar"><a class="fn-logo" href="https://foodnati.com">Foodnati</a><nav class="fn-nav-right">Terms</nav></header><section class="fn-hero"><div class="fn-eyebrow">FOODNATI CUSTOMER PLATFORM</div><h1>Terms &amp; Conditions</h1></section><div class="fn-layout"><aside class="fn-toc"><h3>Contents</h3><nav><a href="#s1">1. Scope and acceptance</a><a href="#s2">2. Company and platform role</a><a href="#s3">3. Eligibility and accounts</a><a href="#s4">4. Account security</a><a href="#s5">5. Service areas</a><a href="#s6">6. Restaurant listings</a><a href="#s7">7. Food safety</a><a href="#s8">8. Allergies and dietary needs</a><a href="#s9">9. Cart and checkout</a><a href="#s10">10. Order acceptance</a><a href="#s11">11. Preparation and substitutions</a><a href="#s12">12. Prices and taxes</a><a href="#s13">13. Delivery charges</a><a href="#s14">14. Payment methods</a><a href="#s15">15. Failed and duplicate payments</a><a href="#s16">16. Cash on delivery</a><a href="#s17">17. Delivery estimates</a><a href="#s18">18. Address and handover</a><a href="#s19">19. Order tracking</a><a href="#s20">20. Cancellation by customer</a><a href="#s21">21. Cancellation by platform or restaurant</a><a href="#s22">22. Refunds and reversals</a><a href="#s23">23. Missing or incorrect items</a><a href="#s24">24. Quality and delivery complaints</a><a href="#s25">25. Coupons and promotional offers</a><a href="#s26">26. Referral rewards</a><a href="#s27">27. Reviews and feedback</a><a href="#s28">28. Acceptable conduct</a><a href="#s29">29. Privacy and communications</a><a href="#s30">30. Intellectual property</a><a href="#s31">31. Service interruptions</a><a href="#s32">32. Account restrictions</a><a href="#s33">33. Liability and consumer rights</a><a href="#s34">34. Changes to terms</a><a href="#s35">35. Governing law and disputes</a><a href="#s36">36. Help and grievance support</a></nav></aside><main class="fn-content"><p class="fn-intro">Welcome to Foodnati. These terms describe the conditions of using our food ordering and delivery platform.</p><section class="fn-section" id="s1"><h2>1. Scope and acceptance</h2><p>These terms govern customer use of the Foodnati website and applications for discovering restaurants, placing food orders and coordinating delivery. Read the terms before confirming an order. Separate commercial agreements apply to restaurant and delivery partners.</p></section><section class="fn-section" id="s2"><h2>2. Company and platform role</h2><p>Foodnati is operated by Cezonal Solutions Private Limited. The platform connects customers, restaurants and delivery partners. The identity of the relevant seller and applicable transaction details should be available through the order interface or invoice.</p></section><section class="fn-section" id="s3"><h2>3. Eligibility and accounts</h2><p>Customers must have legal capacity to enter into a transaction. A minor may use the service only with appropriate parental or guardian involvement. Provide accurate contact information and keep verification codes confidential.</p></section><section class="fn-section" id="s4"><h2>4. Account security</h2><p>Do not share one-time passwords, impersonate another customer or permit unauthorized access. Report suspected account compromise through support. Foodnati may require verification before restoring access or changing sensitive account information.</p></section><section class="fn-section" id="s5"><h2>5. Service areas</h2><p>Availability depends on the delivery address, restaurant operating hours and delivery capacity. A restaurant appearing in search results does not guarantee that every address can be served. Check serviceability before confirming payment.</p></section><section class="fn-section" id="s6"><h2>6. Restaurant listings</h2><p>Menus, photographs, descriptions and availability are supplied or maintained for ordering purposes. Images may be illustrative. Report misleading listings and verify any essential ingredient or portion requirement before ordering.</p></section><section class="fn-section" id="s7"><h2>7. Food safety</h2><p>Restaurants are responsible for safe preparation and packaging and applicable food business requirements. Foodnati retains its own obligations under law. Report suspected unsafe food promptly and do not consume food that appears unsafe.</p></section><section class="fn-section" id="s8"><h2>8. Allergies and dietary needs</h2><p>Vegetarian labels and menu descriptions do not necessarily establish absence of allergens or cross contact. Contact the restaurant about serious allergies before ordering. Do not rely on a photograph as evidence of ingredients.</p></section><section class="fn-section" id="s9"><h2>9. Cart and checkout</h2><p>Review item quantities, selected options, delivery address, payment method and total before confirming. A cart is not a confirmed order. Changes to availability or prices before confirmation should be reflected at checkout.</p></section><section class="fn-section" id="s10"><h2>10. Order acceptance</h2><p>An order request may require restaurant acceptance and delivery availability. A payment authorization or initial notification alone does not guarantee fulfillment. Check the order status and contact support if confirmation is unclear.</p></section><section class="fn-section" id="s11"><h2>11. Preparation and substitutions</h2><p>Restaurants prepare the confirmed items according to the order details. Material substitutions should not be made without appropriate customer agreement. If an item is unavailable, support may coordinate a suitable resolution or refund.</p></section><section class="fn-section" id="s12"><h2>12. Prices and taxes</h2><p>The payable amount may include food prices, applicable taxes and disclosed fees, less eligible discounts. Review the final breakdown before purchase. Confirmed charges should not be increased without lawful grounds and appropriate agreement.</p></section><section class="fn-section" id="s13"><h2>13. Delivery charges</h2><p>Delivery charges may depend on distance, service availability and disclosed offer conditions. Free delivery applies according to the advertised terms. Any applicable charge should be visible before confirmation.</p></section><section class="fn-section" id="s14"><h2>14. Payment methods</h2><p>Available payment methods may include cash on delivery and online payment options. Use only authorized payment channels. Never send money to an unknown personal account in response to an unsolicited message.</p></section><section class="fn-section" id="s15"><h2>15. Failed and duplicate payments</h2><p>If a payment appears debited without a confirmed order, check the transaction reference and contact support before paying again. Payment reconciliation may require information from the payment provider. Do not disclose card security codes or banking passwords.</p></section><section class="fn-section" id="s16"><h2>16. Cash on delivery</h2><p>Pay the confirmed amount using the available authorized collection method at delivery. Ask for clarification if the requested amount differs from the order record. Do not pay twice for an order already marked paid without resolving the discrepancy.</p></section><section class="fn-section" id="s17"><h2>17. Delivery estimates</h2><p>Displayed arrival times are estimates affected by preparation, traffic, weather and delivery capacity. Updates may change during fulfillment. Delays do not remove any remedy available under applicable law.</p></section><section class="fn-section" id="s18"><h2>18. Address and handover</h2><p>Provide an accurate address, accessible landmark and reachable contact number. Meet the delivery partner at a safe and lawful location where necessary. Check the order identifier before accepting a package.</p></section><section class="fn-section" id="s19"><h2>19. Order tracking</h2><p>Tracking information is intended to help customers follow order progress. Location updates may be delayed or approximate. Contact support if the status is inconsistent with actual delivery.</p></section><section class="fn-section" id="s20"><h2>20. Cancellation by customer</h2><p>Request cancellation through the available order interface or support. Eligibility depends on the order stage and applicable disclosed conditions. Any cancellation fee must comply with law, including applicable reciprocal cancellation requirements.</p></section><section class="fn-section" id="s21"><h2>21. Cancellation by platform or restaurant</h2><p>An order may be cancelled because of unavailable items, closure, safety concerns or inability to deliver. Customers should receive the applicable refund for amounts paid for unfulfilled items or orders, subject to their legal rights.</p></section><section class="fn-section" id="s22"><h2>22. Refunds and reversals</h2><p>Refund eligibility depends on the facts of the transaction and applicable law. Eligible refunds should be returned through the appropriate payment method or another agreed method. Bank processing time may differ from the date a refund is initiated.</p></section><section class="fn-section" id="s23"><h2>23. Missing or incorrect items</h2><p>Report missing items, incorrect quantities or wrong products with the order identifier and relevant details. A photograph may assist investigation but should not be treated as the only possible evidence. Appropriate remedies depend on the circumstances.</p></section><section class="fn-section" id="s24"><h2>24. Quality and delivery complaints</h2><p>Report damaged packaging, spillage, unsafe food or an order marked delivered but not received. Support may review order records and relevant communications. Customers retain statutory remedies regardless of internal complaint procedures.</p></section><section class="fn-section" id="s25"><h2>25. Coupons and promotional offers</h2><p>Offer eligibility, expiry, minimum order value and exclusions should be disclosed with the offer. Check the discount at checkout. Offers cannot be combined unless the applicable conditions permit it.</p></section><section class="fn-section" id="s26"><h2>26. Referral rewards</h2><p>Referral rewards depend on the published campaign conditions and qualifying activity. Self referrals, fabricated accounts and manipulation are prohibited. Genuine rewards should not be removed arbitrarily or contrary to applicable terms.</p></section><section class="fn-section" id="s27"><h2>27. Reviews and feedback</h2><p>Provide honest feedback based on actual experience. Do not publish private contact information, threats or knowingly false statements. Moderation should not prevent legitimate consumer complaints or lawful criticism.</p></section><section class="fn-section" id="s28"><h2>28. Acceptable conduct</h2><p>Treat restaurant staff, delivery partners and support personnel respectfully. Harassment, threats, discrimination, fraudulent claims and unauthorized system access are prohibited. Report safety concerns through appropriate channels.</p></section><section class="fn-section" id="s29"><h2>29. Privacy and communications</h2><p>Personal information is handled in accordance with the applicable privacy notice and law. Operational messages may relate to orders, security and support. Marketing preferences should be respected where required.</p></section><section class="fn-section" id="s30"><h2>30. Intellectual property</h2><p>Foodnati branding, software and original content belong to their respective rights holders. Ordinary personal use of the platform does not transfer ownership. Do not reproduce protected materials commercially without permission.</p></section><section class="fn-section" id="s31"><h2>31. Service interruptions</h2><p>Maintenance, connectivity issues and third party failures may temporarily affect access. Check order and payment status before repeating a transaction. Foodnati remains responsible for obligations that cannot lawfully be excluded.</p></section><section class="fn-section" id="s32"><h2>32. Account restrictions</h2><p>Foodnati may restrict access for legitimate security, fraud or legal reasons. Restrictions should be proportionate to the issue. Customers may request review and retain access to lawful remedies concerning existing transactions.</p></section><section class="fn-section" id="s33"><h2>33. Liability and consumer rights</h2><p>Nothing in these terms excludes liability or rights that cannot lawfully be excluded. Remedies depend on applicable law and the facts of the transaction. The platform role does not eliminate Foodnati's own legal responsibilities.</p></section><section class="fn-section" id="s34"><h2>34. Changes to terms</h2><p>Updates may reflect service or legal changes. Material changes should be communicated where required. New terms should not retrospectively remove accrued rights or alter confirmed transaction obligations unlawfully.</p></section><section class="fn-section" id="s35"><h2>35. Governing law and disputes</h2><p>The applicable laws of India govern these terms. Customers may approach competent consumer commissions, courts or other authorities as permitted by law. Internal support is not a waiver of statutory remedies.</p></section><section class="fn-section" id="s36"><h2>36. Help and grievance support</h2><p>Contact Foodnati through its support interface or email hr@cezonalsolutions.com. Include the order reference and a clear description of the issue. Do not include passwords, OTPs or full payment card details.</p></section><section class="fn-section"><h2>Company contact</h2><p>Cezonal Solutions Private Limited<br>Opposite VMAX, Tanuku, Andhra Pradesh 🇮🇳<br><a href="mailto:hr@cezonalsolutions.com">hr@cezonalsolutions.com</a></p></section><div class="fn-updated">Draft dated 6 December 2026</div></main></div><footer class="fn-footer"><div class="fn-footer-logo">Food<span>nati</span></div><p>© 2026 Cezonal Solutions Private Limited. All rights reserved.</p><p>🇮🇳</p></footer><button class="fn-top-btn" id="fnTopBtn" aria-label="Back to top">↑</button><script>const btn=document.getElementById('fnTopBtn');addEventListener('scroll',()=>btn.classList.toggle('show',scrollY>400),{passive:true});btn.onclick=()=>window.scrollTo({top:0,behavior:'smooth'});</script></body></html>

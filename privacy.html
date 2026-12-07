@@ -1,0 +1,350 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Privacy Policy | Foodnati</title><link rel="icon" href="foodnati/logo.png"><link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet"><style>
+:root {
+  --primary: #ff3b82;
+  --primary-soft: #fff0f5;
+  --heading: #17243b;
+  --body: #475467;
+  --muted: #8992a3;
+  --border: #e9edf2;
+  --white: #ffffff;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 100px;
+}
+
+body {
+  background: var(--white);
+  font-family: "Poppins", sans-serif;
+  color: var(--body);
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+button {
+  font-family: inherit;
+}
+
+/* NAVBAR */
+.fn-navbar {
+  height: 68px;
+  width: 100%;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: #fff;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 6%;
+  gap: 20px;
+}
+
+.fn-logo {
+  font-family: "Fredoka", sans-serif;
+  font-size: 29px;
+  font-weight: 600;
+  letter-spacing: -0.6px;
+  white-space: nowrap;
+}
+
+.fn-logo .food {
+  color: var(--heading);
+}
+
+.fn-logo .nati {
+  color: var(--primary);
+}
+
+.fn-nav-right {
+  display: flex;
+  align-items: center;
+  gap: 30px;
+}
+
+.fn-nav-right a {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--body);
+  white-space: nowrap;
+  transition: color .2s;
+}
+
+.fn-nav-right a:hover,
+.fn-nav-right a.active {
+  color: var(--primary);
+}
+
+/* HERO */
+.fn-hero {
+  padding: 70px 24px 55px;
+  text-align: center;
+  background: linear-gradient(
+    180deg,
+    #fff6f9 0%,
+    #ffffff 100%
+  );
+}
+
+.fn-eyebrow {
+  color: var(--primary);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.fn-hero h1 {
+  font-family: "Fredoka", sans-serif;
+  font-size: clamp(34px, 5vw, 52px);
+  font-weight: 600;
+  color: var(--heading);
+  margin: 14px 0 0;
+}
+
+/* MAIN LAYOUT */
+.fn-layout {
+  max-width: 1220px;
+  margin: 0 auto;
+  padding: 40px 24px 100px;
+  display: grid;
+  grid-template-columns: 255px minmax(0, 1fr);
+  gap: 55px;
+  align-items: start;
+}
+
+/* TABLE OF CONTENTS */
+.fn-toc {
+  position: sticky;
+  top: 95px;
+  max-height: calc(100vh - 120px);
+  overflow-y: auto;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 22px 18px;
+  scrollbar-width: thin;
+}
+
+.fn-toc h3 {
+  font-family: "Fredoka", sans-serif;
+  font-size: 17px;
+  color: var(--heading);
+  margin-bottom: 16px;
+}
+
+.fn-toc a {
+  display: block;
+  font-size: 11px;
+  line-height: 1.6;
+  padding: 8px 10px;
+  border-radius: 7px;
+  color: #667085;
+  transition: .2s;
+}
+
+.fn-toc a:hover,
+.fn-toc a.active {
+  background: var(--primary-soft);
+  color: var(--primary);
+}
+
+/* PRIVACY CONTENT */
+.fn-content {
+  min-width: 0;
+}
+
+.fn-intro {
+  font-size: 13px;
+  line-height: 2.1;
+  margin-bottom: 30px;
+}
+
+.fn-section {
+  padding: 30px 0;
+  border-top: 1px solid var(--border);
+  scroll-margin-top: 100px;
+}
+
+.fn-section h2 {
+  font-family: "Fredoka", sans-serif;
+  font-weight: 500;
+  color: var(--heading);
+  font-size: 23px;
+  margin-bottom: 15px;
+  line-height: 1.4;
+}
+
+.fn-section p {
+  font-size: 12.5px;
+  line-height: 2.1;
+  margin-bottom: 14px;
+}
+
+.fn-section ul {
+  padding-left: 22px;
+  margin: 14px 0;
+}
+
+.fn-section li {
+  font-size: 12.5px;
+  line-height: 2;
+  padding-bottom: 8px;
+}
+
+.fn-section strong {
+  color: var(--heading);
+  font-weight: 600;
+}
+
+/* LAST UPDATED */
+.fn-updated {
+  display: block;
+  margin-top: 40px;
+  padding: 20px 0 0;
+  border-top: 1px solid var(--border);
+  color: var(--muted);
+  font-size: 11px;
+  text-align: center;
+}
+
+/* FOOTER */
+.fn-footer {
+  background: #fafbfc;
+  border-top: 1px solid var(--border);
+  padding: 36px 24px;
+  text-align: center;
+}
+
+.fn-footer-logo {
+  font-family: "Fredoka", sans-serif;
+  font-size: 25px;
+  font-weight: 600;
+  color: var(--heading);
+}
+
+.fn-footer-logo span {
+  color: var(--primary);
+}
+
+.fn-footer p {
+  font-size: 11px;
+  color: #98a2b3;
+  margin-top: 10px;
+  line-height: 1.8;
+}
+
+/* BACK TO TOP */
+.fn-top-btn {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  width: 43px;
+  height: 43px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--primary);
+  color: #fff;
+  font-size: 20px;
+  cursor: pointer;
+  box-shadow: 0 5px 18px #ff3b8233;
+  opacity: 0;
+  visibility: hidden;
+  transition: .25s;
+  z-index: 20;
+}
+
+.fn-top-btn.show {
+  opacity: 1;
+  visibility: visible;
+}
+
+/* TABLET */
+@media(max-width: 900px) {
+  .fn-layout {
+    display: block;
+    max-width: 850px;
+  }
+
+  .fn-toc {
+    position: relative;
+    top: auto;
+    max-height: 260px;
+    margin-bottom: 36px;
+  }
+}
+
+/* MOBILE */
+@media(max-width: 600px) {
+  .fn-navbar {
+    height: 60px;
+    padding: 0 15px;
+    gap: 12px;
+  }
+
+  .fn-logo {
+    font-size: 23px;
+  }
+
+  .fn-nav-right {
+    gap: 12px;
+  }
+
+  .fn-nav-right a {
+    font-size: 10px;
+  }
+
+  .fn-hero {
+    padding: 48px 18px 38px;
+  }
+
+  .fn-hero h1 {
+    font-size: 35px;
+  }
+
+  .fn-layout {
+    padding: 25px 18px 75px;
+  }
+
+  .fn-section {
+    padding: 24px 0;
+  }
+
+  .fn-section h2 {
+    font-size: 20px;
+  }
+
+  .fn-section p,
+  .fn-section li {
+    font-size: 12px;
+  }
+
+  .fn-top-btn {
+    right: 17px;
+    bottom: 18px;
+  }
+}
+
+@media(max-width: 360px) {
+  .fn-logo {
+    font-size: 20px;
+  }
+
+  .fn-nav-right a {
+    font-size: 9px;
+  }
+}
+
+.fn-logo{color:#F5036D} .fn-nav-right{font-size:13px;font-weight:600;color:var(--heading)} .fn-section{scroll-margin-top:0} .fn-toc a:focus-visible{outline:2px solid var(--primary)} 
+.fn-section a{color:#c52363;overflow-wrap:anywhere}</style></head><body><header class="fn-navbar"><a class="fn-logo" href="https://foodnati.com">Foodnati</a><nav class="fn-nav-right">Privacy</nav></header><section class="fn-hero"><div class="fn-eyebrow">FOODNATI CUSTOMER PLATFORM</div><h1>Privacy Policy</h1></section><div class="fn-layout"><aside class="fn-toc"><h3>Contents</h3><nav aria-label="Privacy sections"><a href="#p1">1. Introduction</a><a href="#p2">2. Information you provide</a><a href="#p3">3. Name</a><a href="#p4">4. Mobile number</a><a href="#p5">5. Delivery address</a><a href="#p6">6. Location and maps</a><a href="#p7">7. Order information</a><a href="#p8">8. Food complaint photographs</a><a href="#p9">9. Camera and photo permissions</a><a href="#p10">10. No OTP requests by support</a><a href="#p11">11. Payment information</a><a href="#p12">12. Restaurant partners</a><a href="#p13">13. Delivery partners</a><a href="#p14">14. Customer support</a><a href="#p15">15. Service communications</a><a href="#p16">16. Technical information</a><a href="#p17">17. Cookies and local storage</a><a href="#p18">18. Service providers</a><a href="#p19">19. Legal disclosures</a><a href="#p20">20. Data retention</a><a href="#p21">21. Data security</a><a href="#p22">22. Access and correction</a><a href="#p23">23. Account deletion</a><a href="#p24">24. Consent and choices</a><a href="#p25">25. Children and families</a><a href="#p26">26. Third party links</a><a href="#p27">27. Complaints and grievances</a><a href="#p28">28. Policy changes</a><a href="#p29">29. Contact information</a></nav></aside><main class="fn-content"><p class="fn-intro">Your privacy matters. This notice explains the information used to deliver your food and assist with your orders.</p><section class="fn-section" id="p1"><h2>1. Introduction</h2><p>Foodnati is operated by Cezonal Solutions Private Limited. This notice explains how information is handled when customers browse our food ordering platform, place orders, receive deliveries or request assistance. It applies to the customer website and mobile applications, rather than separate restaurant or delivery partner onboarding services. We aim to collect information relevant to the service requested and to explain why it is needed.</p></section><section class="fn-section" id="p2"><h2>2. Information you provide</h2><p>The principal personal information requested for food delivery is your name, mobile number and delivery address. You provide these details so that an order can be associated with the correct customer and delivered to the intended location. Please provide accurate information and avoid including unrelated personal details in address fields or order instructions. You may update incorrect details through available account or support features.</p></section><section class="fn-section" id="p3"><h2>3. Name</h2><p>Your name helps identify the intended recipient and distinguish orders when several customers use the same restaurant or delivery location. It may be displayed to personnel responsible for handling your order. You should use a name that enables the recipient to be identified without supplying unnecessary identification documents. A name alone is not treated as proof of ownership of an account.</p></section><section class="fn-section" id="p4"><h2>4. Mobile number</h2><p>Your mobile number enables order coordination, contact about delivery difficulties and responses to support requests. A delivery partner may need to contact you if the entrance is difficult to locate or the recipient is unavailable. Please provide a number you are authorized to use. If your number changes, update it through the available service channels to avoid messages reaching an unintended recipient.</p></section><section class="fn-section" id="p5"><h2>5. Delivery address</h2><p>Your address is used to determine whether delivery is available and to guide the assigned delivery partner to the correct destination. It may include a house or flat number, building, street, locality and landmark that you choose to provide. Avoid including access passwords, identity numbers or other unnecessary confidential details. Address information should be used for the order and related support, not unrelated personal contact.</p></section><section class="fn-section" id="p6"><h2>6. Location and maps</h2><p>Where a location selection feature is available, it may use a map pin or device location with the relevant permission to help identify a delivery address. You can manage device permissions through your operating system. Denying a permission may limit features that depend on it; manual address entry may be available. Location handling must correspond to the actual features and permissions of the application.</p></section><section class="fn-section" id="p7"><h2>7. Order information</h2><p>Providing a delivery service necessarily involves records of the transaction, including selected food items, quantities, order reference, charges, delivery status and relevant timestamps. These records help coordinate preparation and delivery, identify missing items and investigate payment or fulfillment issues. They are distinct from the personal contact details you enter. Order records may also be needed for accounting and lawful recordkeeping.</p></section><section class="fn-section" id="p8"><h2>8. Food complaint photographs</h2><p>If you experience a food-related issue, you may voluntarily provide photographs of the affected food, packaging, spilled contents or incorrect items to help explain the problem. Images should be relevant to the complaint. Please avoid including faces, identity documents, payment cards, private surroundings or unrelated people. A photograph may assist investigation but does not automatically establish or defeat eligibility for a remedy.</p></section><section class="fn-section" id="p9"><h2>9. Camera and photo permissions</h2><p>If the application offers a camera or photo selection feature for complaint evidence, the relevant device permission may be requested when you use that feature. You should select only the image necessary to explain the issue. You may decline optional access and contact support to discuss other ways of explaining your complaint. Permission settings can be managed through your device settings.</p></section><section class="fn-section" id="p10"><h2>10. No OTP requests by support</h2><p>Foodnati customer support and delivery personnel must not ask you to disclose one-time passwords, UPI PINs, card security codes, banking passwords or other confidential authentication credentials. Never send such information through chat, email, telephone or complaint photographs. If a legitimate sign-in or payment screen requires verification, enter the information only into the official verification interface, not into a conversation with another person. Report suspicious requests to support.</p></section><section class="fn-section" id="p11"><h2>11. Payment information</h2><p>Where online payment is offered, payment processing may involve an authorized payment provider. Foodnati may need transaction references, payable amounts and payment or refund status to reconcile orders. Do not send card numbers, CVV codes, bank passwords or UPI PINs to Foodnati support. Payment providers may have separate privacy notices governing information entered directly into their services. Cash on delivery, where offered, requires recording the amount due and payment status.</p></section><section class="fn-section" id="p12"><h2>12. Restaurant partners</h2><p>Restaurants receive order details necessary to prepare the requested food and resolve relevant fulfillment issues. Information shared should be limited to what is needed for that task. Restaurants should not use customer contact information obtained through Foodnati for unrelated advertising or personal communication. A complaint image may be shared with the relevant restaurant where necessary to investigate the specific issue, with unrelated details excluded where reasonably possible.</p></section><section class="fn-section" id="p13"><h2>13. Delivery partners</h2><p>Assigned delivery partners may receive the recipient name, contact number, delivery address and order coordination details necessary to complete a delivery. This information is provided for fulfillment and related problem solving. It must not be used for harassment, unrelated contact or unauthorized disclosure. Customers should communicate through appropriate service channels and avoid sharing unnecessary confidential information with delivery personnel.</p></section><section class="fn-section" id="p14"><h2>14. Customer support</h2><p>When you contact support, the information you provide may be used to locate the order, understand the problem, communicate with relevant partners and determine an appropriate response. Support may request the order reference or a description of the issue. Relevant complaint images may be supplied voluntarily. Please do not send unrelated sensitive documents or authentication credentials. Records of the interaction may be retained to resolve disputes and prevent repeated service problems.</p></section><section class="fn-section" id="p15"><h2>15. Service communications</h2><p>Your contact details may be used for necessary messages concerning order confirmation, restaurant acceptance, delivery progress, cancellations, refunds and security matters. These communications help you understand the status of a service you requested. Optional promotional messages, if offered, should be managed according to applicable consent and preference requirements. Disabling promotional messages does not necessarily disable essential order communications.</p></section><section class="fn-section" id="p16"><h2>16. Technical information</h2><p>Operating a website or mobile application can involve technical information such as network requests, session identifiers, device settings and error records. The actual information processed depends on the implemented technology and enabled features. Such information should be limited to legitimate service operation, security and troubleshooting needs. This notice does not represent that every possible category of technical information is collected.</p></section><section class="fn-section" id="p17"><h2>17. Cookies and local storage</h2><p>Where used, cookies or local storage may help maintain login sessions, remember selected preferences or preserve cart information. Clearing browser storage may remove locally saved settings or require you to sign in again. Any optional analytics or advertising technology must be separately assessed and disclosed if implemented. Necessary storage should not be confused with permission to collect unrelated information.</p></section><section class="fn-section" id="p18"><h2>18. Service providers</h2><p>Foodnati may use hosting, messaging, mapping, payment or other technical service providers to operate relevant features. Information provided to such services should be proportionate to their role and protected through appropriate arrangements. External services may have their own notices where they interact directly with you. We do not claim that any particular provider receives information unless the relevant integration is actually used.</p></section><section class="fn-section" id="p19"><h2>19. Legal disclosures</h2><p>Information may be disclosed when required by applicable law, a valid legal process or a competent authority. It may also be necessary to preserve relevant records for a genuine dispute, fraud investigation or protection of legal rights. Such disclosure should be limited to the information reasonably required for the relevant purpose. A request from an unknown individual is not by itself a justification for disclosing customer information.</p></section><section class="fn-section" id="p20"><h2>20. Data retention</h2><p>Personal information should be retained only for as long as necessary for the relevant service, complaint resolution, security, accounting or applicable legal obligations. Different records may require different retention periods. Closing an account does not necessarily require immediate removal of transaction records that must lawfully be retained. Information no longer needed should be deleted or appropriately de-identified in accordance with applicable requirements.</p></section><section class="fn-section" id="p21"><h2>21. Data security</h2><p>Foodnati aims to protect customer information through appropriate organizational and technical safeguards, including limiting access to personnel who need information for legitimate duties. No online service can guarantee absolute security. Customers can help by protecting their devices, using official service channels and reporting suspicious communications. Specific security controls must be maintained in practice and reviewed as the service evolves.</p></section><section class="fn-section" id="p22"><h2>22. Access and correction</h2><p>Subject to applicable law, you may request information about personal data associated with you and ask for inaccurate information to be corrected. For example, you may need to update a mobile number or correct a saved delivery address. Contact support if the relevant setting is unavailable. Reasonable verification may be necessary to prevent disclosure or changes to another person&#x27;s information, without asking you to reveal confidential OTPs or banking credentials.</p></section><section class="fn-section" id="p23"><h2>23. Account deletion</h2><p>You may contact Foodnati to request account deletion or erasure of personal information, subject to applicable legal requirements. Certain transaction or dispute records may need to be retained for lawful purposes. Where an account deletion feature is available, follow the instructions shown in the application. Deleting the application from a device does not by itself delete information held by the service.</p></section><section class="fn-section" id="p24"><h2>24. Consent and choices</h2><p>Where consent is required, information should be processed for the stated purpose and you should have the applicable means to withdraw consent. Some information, such as a delivery address, is necessary to fulfill a delivery request; withholding it may prevent that service from being provided. Optional complaint photographs are different from information essential to delivering an order. Applicable rights remain subject to the law and the circumstances of the processing.</p></section><section class="fn-section" id="p25"><h2>25. Children and families</h2><p>Foodnati is intended for customers who can lawfully use the service. Parents and guardians should supervise use by children and avoid submitting unnecessary information about them. Where child data is involved, applicable requirements concerning parental consent and protection must be followed. If you believe information about a child has been supplied improperly, contact support so that the matter can be reviewed.</p></section><section class="fn-section" id="p26"><h2>26. Third party links</h2><p>The platform may contain links to external services, including payment or mapping interfaces. Their handling of information may be governed by separate privacy notices. Review the relevant notice before supplying personal information directly to an external service. Foodnati remains responsible for its own handling of personal information and for obligations that apply to its arrangements with service providers.</p></section><section class="fn-section" id="p27"><h2>27. Complaints and grievances</h2><p>If you have a concern about the handling of your information, contact Foodnati using the email below. Explain the concern and include an order reference only if relevant. Do not include OTPs, passwords or unrelated confidential documents. Privacy requests should be handled according to applicable legal requirements, and you retain the right to seek remedies through competent authorities where available.</p></section><section class="fn-section" id="p28"><h2>28. Policy changes</h2><p>This notice may be revised when Foodnati changes its features, information handling practices or applicable legal requirements. The updated notice should describe material changes and provide any additional notice or consent required by law. Changes do not remove rights that apply to earlier processing. Customers are encouraged to review the current notice when using new features.</p></section><section class="fn-section" id="p29"><h2>29. Contact information</h2><p>Foodnati is operated by Cezonal Solutions Private Limited. For privacy questions, correction requests, account deletion requests or concerns about food complaint photographs, contact <a href="mailto:hr@cezonalsolutions.com">hr@cezonalsolutions.com</a>. Our stated office location is Opposite VMAX, Tanuku, Andhra Pradesh. Please include only the details necessary to explain your request and use official Foodnati channels for further communication.</p></section><div class="fn-updated">Last updated: 6 December 2026</div></main></div><footer class="fn-footer"><div class="fn-footer-logo">Food<span>nati</span></div><p>© 2026 Cezonal Solutions Private Limited. All rights reserved.</p><p>Opposite VMAX, Tanuku, Andhra Pradesh 🇮🇳</p><p><a href="mailto:hr@cezonalsolutions.com">hr@cezonalsolutions.com</a></p></footer><button class="fn-top-btn" id="topBtn" aria-label="Back to top">↑</button><script>const b=document.getElementById("topBtn");window.addEventListener("scroll",()=>b.classList.toggle("show",scrollY>400),{passive:true});b.onclick=()=>window.scrollTo({top:0,behavior:"smooth"});const links=[...document.querySelectorAll(".fn-toc a")];const sections=[...document.querySelectorAll(".fn-section")];window.addEventListener("scroll",()=>{let i=0;sections.forEach((s,j)=>{if(s.getBoundingClientRect().top<=130)i=j});links.forEach((a,j)=>a.classList.toggle("active",i===j));},{passive:true});</script></body></html>
