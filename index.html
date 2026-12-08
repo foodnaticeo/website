@@ -19,7 +19,9 @@
 <link rel="canonical" href="https://foodnati.com/">
 
 <meta name="author" content="Foodnati">
-
+<!-- FOODNATI ANDROID APP -->
+<meta name="google-play-app"
+      content="app-id=com.foodnati.foodnati">
 <!-- SOCIAL MEDIA SEO -->
 
 <meta property="og:type" content="website">
@@ -99,7 +101,39 @@
     }
 }
 </script>
+<!-- FOODNATI ANDROID APPLICATION SEO -->
 
+<script type="application/ld+json">
+{
+    "@context": "https://schema.org",
+    "@type": "MobileApplication",
+    "name": "Foodnati - Food Delivery",
+    "alternateName": "Foodnati",
+    "operatingSystem": "Android",
+    "applicationCategory": "LifestyleApplication",
+    "description": "Order your favourite food from nearby restaurants with Foodnati. Enjoy affordable prices, convenient food delivery and live order tracking.",
+    "url": "https://foodnati.com/",
+    "downloadUrl": "https://play.google.com/store/apps/details?id=com.foodnati.foodnati",
+    "installUrl": "https://play.google.com/store/apps/details?id=com.foodnati.foodnati",
+    "image": "https://foodnati.com/foodnati/logo.png",
+    "inLanguage": "en-IN",
+    "isAccessibleForFree": true,
+    "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "INR"
+    },
+    "publisher": {
+        "@type": "Organization",
+        "name": "Foodnati",
+        "url": "https://foodnati.com/",
+        "parentOrganization": {
+            "@type": "Organization",
+            "name": "Cezonal Solutions Pvt Ltd"
+        }
+    }
+}
+</script>
 <link rel="icon" type="image/png" href="foodnati/logo.png">
 
 <link rel="apple-touch-icon" href="foodnati/logo.png">
@@ -1263,7 +1297,12 @@ body {
 
     gap: 15px;
 }
-
+.foodnatiFooterApps a {
+    display: block;
+    max-width: 100%;
+    text-decoration: none;
+    cursor: pointer;
+}
 
 /* FOOD IMAGES */
 
@@ -1378,17 +1417,24 @@ body {
 
             <div class="foodnatiFooterApps">
 
-                <img src="foodnati/google.avif"
-                     alt="Google Play"
-                     draggable="false"
-                     loading="lazy">
+    <a href="https://play.google.com/store/apps/details?id=com.foodnati.foodnati"
+       target="_blank"
+       rel="noopener noreferrer"
+       aria-label="Download Foodnati on Google Play">
 
-                <img src="foodnati/apple.avif"
-                     alt="App Store"
-                     draggable="false"
-                     loading="lazy">
+        <img src="foodnati/google.avif"
+             alt="Download Foodnati on Google Play"
+             draggable="false"
+             loading="lazy">
 
-            </div>
+    </a>
+
+    <img src="foodnati/apple.avif"
+         alt="App Store"
+         draggable="false"
+         loading="lazy">
+
+</div>
 
         </div>
 
