@@ -1357,7 +1357,34 @@ body.fnv2-lock > #fnBankResults,body.fnv2-lock > #fnBranchResults {z-index:10000
 #partnerRegisterBtn[aria-busy="true"]::after{content:"";position:absolute;top:50%;left:50%;width:18px;height:18px;margin:-9px 0 0 -9px;border:3px dotted white;border-radius:50%;animation:fnQuietSpin .85s linear infinite}
 @keyframes fnQuietSpin{to{transform:rotate(360deg)}}
 @media(max-width:600px){#partnerRegisterBtn{min-width:205px}}
-</style></head>
+</style><style id="fn-registration-video-style">
+.partner-box-image-wrap{width:34%;min-width:0;}
+.partner-box-video{display:block;width:100%;aspect-ratio:16/9;border:0;border-radius:10px;background:#000;}
+@media(max-width:600px){
+.partner-section{height:auto;min-height:480px;padding-top:370px;}
+.partner-hero-content{top:206px;}
+.partner-info-box{position:relative;left:auto;bottom:auto;transform:none;margin:0 auto -40px;}
+.partner-box-image-wrap{display:block;width:100%;margin-top:20px;}
+.why-partner-section{padding-top:85px;}
+}
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "VideoObject",
+  "name": "Foodnati: Restaurant Registration Process",
+  "description": "Step-by-step guide to registering a restaurant on Foodnati, including restaurant details, menu uploads, documents and bank account details.",
+  "thumbnailUrl": "https://i.ytimg.com/vi/brTV_b41I04/hqdefault.jpg",
+  "embedUrl": "https://www.youtube.com/embed/brTV_b41I04",
+  "url": "https://www.youtube.com/watch?v=brTV_b41I04",
+  "publisher": {
+    "@type": "Organization",
+    "name": "Foodnati",
+    "url": "https://foodnati.com/"
+  }
+}
+</script>
+</head>
 
 <body>
 
@@ -1499,19 +1526,11 @@ body.fnv2-lock > #fnBankResults,body.fnv2-lock > #fnBranchResults {z-index:10000
 
   </div>
 
-  <!-- RIGHT SIDE IMAGE - PC ONLY -->
+  <!-- RESTAURANT REGISTRATION VIDEO -->
 
   <div class="partner-box-image-wrap">
 
-    <img
-
-      src="hs.jpg"
-
-      alt="Restaurant Partner"
-
-      class="partner-box-image"
-
-    >
+    <iframe class="partner-box-video" src="https://www.youtube.com/embed/brTV_b41I04" title="Foodnati: Restaurant Registration Process" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
 
   </div>
 
