@@ -1374,7 +1374,7 @@ body {
             </div>
 
 
-            <!-- APP STORE IMAGES - MOBILE ONLY -->
+            <!-- APP STORE IMAGES - DESKTOP AND MOBILE -->
 
             <div class="foodnatiFooterApps">
 
@@ -1512,10 +1512,30 @@ body {
 }
 
 
-/* APP STORE IMAGES - HIDDEN ON PC */
+/* APP STORE IMAGES - DESKTOP */
 
 .foodnatiFooterApps {
-    display: none;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 10px;
+    width: 100%;
+}
+
+.foodnatiFooterApps img {
+    display: block;
+    width: 130px;
+    max-width: 100%;
+    height: auto;
+    object-fit: contain;
+    user-select: none;
+    -webkit-user-drag: none;
+}
+
+@media (min-width: 601px) {
+    .foodnatiFooterGrid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
 }
 
 
