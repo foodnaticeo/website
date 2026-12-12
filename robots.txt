@@ -2,3 +2,4 @@ User-agent: *
 Allow: /
 
 Sitemap: https://foodnati.com/sitemap.xml
+Sitemap: https://foodnati.com/image-sitemap.xml
