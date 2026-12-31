@@ -11857,10 +11857,10 @@ let fade;page.addEventListener('click',e=>{const button=e.target.closest('[data-
 (()=>{const b=document.getElementById('foodnatiSidebarLogout');b.addEventListener('click',async()=>{if(b.disabled)return;b.disabled=true;try{await window.foodnatiLogout();localStorage.removeItem('foodnati_restaurant_preview');location.replace('index.html');}catch(e){console.error('Logout:',e);alert('Unable to log out. Please try again.');b.disabled=false;}});})();
 
 </script>
-  <style>
-img[src="images/bag.webp"],
-img[src$="/images/bag.webp"] {
-    filter: blur(2.5px);
+ <style>
+.fn-order-searching-art img {
+    filter: blur(0.7px) brightness(0.96);
+    opacity: 0.85;
 }
 </style>
 <script src="help.js?v=13"></script>
